@@ -1,0 +1,62 @@
+import { logout } from "@/app/admin/actions";
+import { AdminNav } from "@/components/admin/admin-nav";
+import { Button } from "@/components/ui/button";
+import { requireAdmin } from "@/lib/auth";
+import { getAdminShifts } from "@/lib/data/settings";
+
+export default async function AdminPanelLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const admin = await requireAdmin();
+  const shifts = await getAdminShifts();
+  const shift = shifts.find((entry) => entry.id === admin.shiftId);
+
+  return (
+    <div className="min-h-screen">
+      <header className="border-b border-brown/10 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+          <div className="flex items-center gap-2">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-orange font-display text-xs font-bold text-white">
+              10K
+            </span>
+            <div>
+              <p className="font-display text-base font-bold leading-tight">
+                Lapau 10.000
+              </p>
+              <p className="text-[11px] text-brown/50">Panel admin</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 text-sm">
+            <div className="hidden text-right sm:block">
+              <p className="font-semibold">{admin.nama}</p>
+              <p className="text-[11px] text-brown/50">
+                {shift
+                  ? `${shift.nama_shift} ${shift.jam_mulai.slice(0, 5)}-${shift.jam_selesai.slice(0, 5)}`
+                  : "Tanpa shift"}
+              </p>
+            </div>
+            <form action={logout}>
+              <Button variant="outline" size="sm" type="submit">
+                Keluar
+              </Button>
+            </form>
+          </div>
+        </div>
+      </header>
+
+      <div className="mx-auto flex max-w-7xl gap-6 px-4 py-6">
+        <aside className="hidden w-56 shrink-0 lg:block">
+          <AdminNav />
+        </aside>
+        <div className="min-w-0 flex-1">
+          <div className="mb-4 max-w-full overflow-x-auto lg:hidden">
+            <AdminNav orientation="horizontal" />
+          </div>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}

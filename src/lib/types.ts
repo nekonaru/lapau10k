@@ -97,6 +97,7 @@ export interface Order {
   status_pesanan: OrderStatus;
   expires_at: string;
   paid_at: string | null;
+  bukti_url: string | null;
   catatan_admin: string | null;
   created_at: string;
 }

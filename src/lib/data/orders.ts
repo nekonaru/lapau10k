@@ -109,6 +109,7 @@ async function createDemoOrder(input: OrderInput): Promise<CreateOrderResult> {
       Date.now() + (Number(demoSettings.batas_bayar_menit) || 180) * 60_000,
     ).toISOString(),
     paid_at: null,
+    bukti_url: null,
     catatan_admin: null,
     created_at: new Date().toISOString(),
   };

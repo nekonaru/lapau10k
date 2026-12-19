@@ -1,3 +1,4 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -33,4 +34,14 @@ export async function requireAdmin(): Promise<AdminUser> {
   const admin = await getAdminUser();
   if (!admin) redirect("/admin/login");
   return admin;
+}
+
+export async function requireAdminContext(): Promise<{
+  admin: AdminUser;
+  supabase: SupabaseClient;
+}> {
+  const admin = await requireAdmin();
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) redirect("/admin/login");
+  return { admin, supabase };
 }

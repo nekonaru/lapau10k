@@ -616,7 +616,7 @@ as $$
     where p.status <> 'arsip'
   ),
   terbaik as (
-    select * from kandidat order by skor desc, nama asc limit 1
+    select * from kandidat where skor > 0 order by skor desc, nama asc limit 1
   )
   select case
     when not exists (select 1 from terbaik) then
@@ -807,6 +807,8 @@ grant execute on function public.mark_order_paid(uuid) to authenticated;
 grant execute on function public.set_order_status(uuid, text) to authenticated;
 grant execute on function public.cancel_order(uuid) to authenticated;
 grant execute on function public.accept_submission(uuid) to authenticated;
+grant execute on function public.expire_orders() to service_role;
+grant execute on function public.reset_daily_stock() to service_role;
 
 -- ---------------------------------------------------------------------------
 -- Storage buckets
