@@ -4,8 +4,8 @@ import { z } from "zod";
 import { getActiveShift, getSettings } from "@/lib/data/settings";
 import { createSubmission } from "@/lib/data/submissions";
 import type { SimilarityOutcome } from "@/lib/similarity";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { uploadImage } from "@/lib/storage";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { buildPartnerMessage, normalizePhone, waLink } from "@/lib/whatsapp";
 
@@ -18,15 +18,15 @@ export interface PartnerFormState {
 }
 
 const schema = z.object({
-  nama_mitra: z.string().trim().min(2, "Nama mitra minimal 2 huruf."),
-  no_wa: z.string().trim().min(9, "Nomor WhatsApp tidak valid."),
-  email: z.union([z.string().trim().email("Email tidak valid."), z.literal("")]),
-  alamat: z.string().trim().optional(),
-  nama_produk: z.string().trim().min(2, "Nama produk wajib diisi."),
-  jenis_produk: z.string().trim().min(2, "Jenis produk wajib diisi."),
-  category_id: z.string().trim().optional(),
-  deskripsi: z.string().trim().optional(),
-  komposisi: z.string().trim().optional(),
+  nama_mitra: z.string().trim().min(2, "Nama mitra minimal 2 huruf.").max(150),
+  no_wa: z.string().trim().min(9, "Nomor WhatsApp tidak valid.").max(20),
+  email: z.union([z.string().trim().email("Email tidak valid.").max(200), z.literal("")]),
+  alamat: z.string().trim().max(300).optional(),
+  nama_produk: z.string().trim().min(2, "Nama produk wajib diisi.").max(150),
+  jenis_produk: z.string().trim().min(2, "Jenis produk wajib diisi.").max(100),
+  category_id: z.string().trim().max(64).optional(),
+  deskripsi: z.string().trim().max(1000).optional(),
+  komposisi: z.string().trim().max(1000).optional(),
   harga: z.coerce
     .number()
     .int("Harga harus angka bulat.")
@@ -65,12 +65,16 @@ export async function ajukanMitra(
   let fotoUrl: string | null = null;
   const file = formData.get("foto");
   if (file instanceof File && file.size > 0) {
-    const supabase = await createSupabaseServerClient();
-    if (supabase) {
-      const uploaded = await uploadImage(supabase, "pengajuan", file, "mitra");
-      if ("error" in uploaded) return { error: uploaded.error };
-      fotoUrl = uploaded.path;
+    const storageClient = createSupabaseAdminClient();
+    if (!storageClient) {
+      return {
+        error:
+          "Unggah foto belum tersedia di server. Kirim pengajuan tanpa foto atau hubungi admin.",
+      };
     }
+    const uploaded = await uploadImage(storageClient, "pengajuan", file, "mitra");
+    if ("error" in uploaded) return { error: uploaded.error };
+    fotoUrl = uploaded.path;
   }
 
   const result = await createSubmission({

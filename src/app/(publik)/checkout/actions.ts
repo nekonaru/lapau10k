@@ -16,15 +16,27 @@ const itemSchema = z.object({
 });
 
 const checkoutSchema = z.object({
-  nama: z.string().trim().min(2, "Nama minimal 2 huruf."),
-  no_hp: z.string().trim().min(9, "Nomor HP tidak valid."),
-  alamat: z.string().trim(),
-  patokan: z.string().trim().optional(),
-  link_peta: z.string().trim().optional(),
-  catatan: z.string().trim().optional(),
+  nama: z.string().trim().min(2, "Nama minimal 2 huruf.").max(100, "Nama maksimal 100 huruf."),
+  no_hp: z.string().trim().min(9, "Nomor HP tidak valid.").max(20, "Nomor HP terlalu panjang."),
+  alamat: z.string().trim().max(500, "Alamat maksimal 500 huruf."),
+  patokan: z.string().trim().max(200).optional(),
+  link_peta: z
+    .union([
+      z.literal(""),
+      z
+        .string()
+        .trim()
+        .max(500)
+        .refine(
+          (value) => /^https?:\/\//i.test(value),
+          "Link lokasi harus diawali http atau https.",
+        ),
+    ])
+    .optional(),
+  catatan: z.string().trim().max(500).optional(),
   metode_antar: z.enum(["antar", "ambil"]),
-  zona_id: z.string().trim().optional(),
-  jam_antar: z.string().trim().optional(),
+  zona_id: z.string().trim().max(64).optional(),
+  jam_antar: z.string().trim().max(10).optional(),
 });
 
 export async function buatPesanan(

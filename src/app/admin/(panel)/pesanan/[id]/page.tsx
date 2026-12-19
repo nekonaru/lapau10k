@@ -12,7 +12,7 @@ import { OrderBadge, PaymentBadge } from "@/components/order-status-badge";
 import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/field";
 import { requireAdminContext } from "@/lib/auth";
-import { formatDateTime, formatRupiah } from "@/lib/format";
+import { formatDateTime, formatRupiah, safeHttpUrl } from "@/lib/format";
 import type { Order, OrderItem } from "@/lib/types";
 import { waLink } from "@/lib/whatsapp";
 
@@ -63,12 +63,13 @@ export default async function AdminOrderDetailPage({
     buktiUrl = signed?.signedUrl ?? null;
   }
 
+  const mapUrl = safeHttpUrl(order.link_peta);
   const gosendText = [
     `Nama: ${order.nama_pembeli}`,
     `HP: ${order.no_hp}`,
     `Alamat: ${order.alamat}`,
     order.patokan ? `Patokan: ${order.patokan}` : null,
-    order.link_peta ? `Peta: ${order.link_peta}` : null,
+    mapUrl ? `Peta: ${mapUrl}` : null,
     `Pesanan: ${order.kode} (${items.reduce((sum, item) => sum + item.qty, 0)} porsi)`,
   ]
     .filter(Boolean)
@@ -140,11 +141,11 @@ export default async function AdminOrderDetailPage({
                   {order.patokan ? ` (${order.patokan})` : ""}
                 </dd>
               </div>
-              {order.link_peta ? (
+              {mapUrl ? (
                 <div className="sm:col-span-2">
                   <dt className="text-brown/50">Titik lokasi</dt>
                   <dd>
-                    <a href={order.link_peta} target="_blank" rel="noreferrer" className="text-orange underline">
+                    <a href={mapUrl} target="_blank" rel="noreferrer" className="text-orange underline">
                       Buka peta
                     </a>
                   </dd>

@@ -38,3 +38,15 @@ export function slugify(input: string): string {
 export function truncate(input: string, max: number): string {
   return input.length > max ? `${input.slice(0, max - 1)}...` : input;
 }
+
+export function safeHttpUrl(input: string | null | undefined): string | null {
+  if (!input) return null;
+  try {
+    const url = new URL(input);
+    return url.protocol === "http:" || url.protocol === "https:"
+      ? url.toString()
+      : null;
+  } catch {
+    return null;
+  }
+}

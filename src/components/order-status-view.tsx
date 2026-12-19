@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { OrderBadge, PaymentBadge } from "@/components/order-status-badge";
 import { ButtonLink } from "@/components/ui/button";
-import { formatDateTime, formatRupiah } from "@/lib/format";
+import { formatDateTime, formatRupiah, safeHttpUrl } from "@/lib/format";
 import type { OrderStatusView as OrderStatusViewData } from "@/lib/types";
 import { buildOrderMessage, waLink } from "@/lib/whatsapp";
 import { siteUrl } from "@/lib/env";
@@ -27,6 +27,7 @@ export function OrderStatusView({
     shift_wa,
     buildOrderMessage(order, items, statusUrl),
   );
+  const mapUrl = safeHttpUrl(order.link_peta);
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
@@ -137,11 +138,11 @@ export function OrderStatusView({
                 {order.patokan ? ` (${order.patokan})` : ""}
               </dd>
             </div>
-            {order.link_peta ? (
+            {mapUrl ? (
               <div className="sm:col-span-2">
                 <dt className="text-brown/50">Titik lokasi</dt>
                 <dd>
-                  <a href={order.link_peta} className="text-orange underline" target="_blank" rel="noreferrer">
+                  <a href={mapUrl} className="text-orange underline" target="_blank" rel="noreferrer">
                     Buka di peta
                   </a>
                 </dd>
@@ -181,7 +182,7 @@ export function OrderStatusView({
         </div>
         <p className="px-2 text-xs text-brown/50">
           Simpan halaman ini atau link status di pesan WhatsApp untuk mengecek
-          pesanan nanti. <Link href="/tentang" className="underline">Kebijakan data</Link>.
+          pesanan nanti. <Link href="/privasi" className="underline">Kebijakan privasi</Link>.
         </p>
       </aside>
     </div>

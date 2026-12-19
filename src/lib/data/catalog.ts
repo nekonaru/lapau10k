@@ -1,7 +1,55 @@
 import { demoCategories, demoProducts } from "@/lib/demo/data";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { CatalogEntry } from "@/lib/similarity";
-import type { Category, Product } from "@/lib/types";
+import type { Category, Product, ProductStatus } from "@/lib/types";
+
+interface CatalogRow {
+  id: string;
+  category_id: string | null;
+  nama: string;
+  slug: string;
+  jenis_produk: string;
+  deskripsi: string | null;
+  harga_jual: number;
+  stok_harian: number;
+  tersedia_hari_ini: boolean;
+  foto_url: string | null;
+  status: ProductStatus;
+  created_at: string;
+  category_nama: string | null;
+  category_slug: string | null;
+  partner_nama: string | null;
+}
+
+// The public_catalog view never exposes partner cost (harga_mitra).
+function mapCatalogRow(row: CatalogRow): Product {
+  return {
+    id: row.id,
+    partner_id: null,
+    category_id: row.category_id,
+    nama: row.nama,
+    slug: row.slug,
+    jenis_produk: row.jenis_produk,
+    deskripsi: row.deskripsi,
+    harga_mitra: 0,
+    harga_jual: Number(row.harga_jual),
+    stok_default: 0,
+    stok_harian: row.stok_harian,
+    tersedia_hari_ini: row.tersedia_hari_ini,
+    foto_url: row.foto_url,
+    status: row.status,
+    created_at: row.created_at,
+    categories:
+      row.category_id && row.category_nama
+        ? {
+            id: row.category_id,
+            nama: row.category_nama,
+            slug: row.category_slug ?? "",
+          }
+        : null,
+    partners: row.partner_nama ? { id: "", nama: row.partner_nama } : null,
+  };
+}
 
 export async function getCategories(): Promise<Category[]> {
   const supabase = await createSupabaseServerClient();
@@ -23,11 +71,10 @@ export async function getProducts(options?: {
     products = demoProducts;
   } else {
     const { data } = await supabase
-      .from("products")
-      .select("*, categories(id, nama, slug), partners(id, nama)")
-      .neq("status", "arsip")
+      .from("public_catalog")
+      .select("*")
       .order("nama");
-    products = (data as Product[] | null) ?? [];
+    products = ((data ?? []) as CatalogRow[]).map(mapCatalogRow);
   }
 
   const kategori = options?.kategori;

@@ -97,6 +97,11 @@ export default async function AdminLoginPage({
               Kembali ke website
             </Link>
           </p>
+          <p className="mt-2 text-xs text-brown/50">
+            <Link href="/privasi" className="underline">
+              Kebijakan privasi
+            </Link>
+          </p>
         </div>
       </div>
     </div>

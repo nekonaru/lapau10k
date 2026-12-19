@@ -25,7 +25,12 @@ export default async function AdminOrdersPage({
     .limit(100);
   if (bayar) query = query.eq("status_pembayaran", bayar);
   if (proses) query = query.eq("status_pesanan", proses);
-  if (q) query = query.or(`kode.ilike.%${q}%,nama_pembeli.ilike.%${q}%,no_hp.ilike.%${q}%`);
+  const safeQ = q?.replace(/[(),%]/g, " ").trim();
+  if (safeQ) {
+    query = query.or(
+      `kode.ilike.%${safeQ}%,nama_pembeli.ilike.%${safeQ}%,no_hp.ilike.%${safeQ}%`,
+    );
+  }
   const { data } = await query;
   const orders = (data ?? []) as Order[];
 

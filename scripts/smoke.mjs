@@ -49,6 +49,21 @@ function stop() {
 
 try {
   await waitFor(`${base}/`);
+
+  const home = await fetch(`${base}/`);
+  const requiredHeaders = [
+    "content-security-policy",
+    "strict-transport-security",
+    "x-content-type-options",
+    "x-frame-options",
+    "referrer-policy",
+  ];
+  for (const header of requiredHeaders) {
+    if (!home.headers.get(header)) throw new Error(`Header ${header} tidak ada`);
+  }
+  if (home.headers.get("x-powered-by")) throw new Error("X-Powered-By masih dikirim");
+  console.log("ok security headers");
+
   const paths = [
     "/",
     "/katalog",
@@ -65,6 +80,13 @@ try {
     const response = await fetch(`${base}${page}`);
     if (!response.ok) throw new Error(`${page} mengembalikan ${response.status}`);
     console.log(`ok ${page} (${response.status})`);
+  }
+
+  const sensitive = ["/.env", "/.env.local", "/.git/config", "/backup.zip", "/db.sql"];
+  for (const path of sensitive) {
+    const response = await fetch(`${base}${path}`);
+    if (response.status === 200) throw new Error(`${path} terbuka untuk publik`);
+    console.log(`ok ${path} tertutup (${response.status})`);
   }
   console.log("Smoke test lulus.");
 } finally {

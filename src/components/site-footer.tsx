@@ -36,6 +36,7 @@ export async function SiteFooter() {
               { href: "/jadi-mitra", label: "Jadi mitra titipan" },
               { href: "/tentang", label: "Tentang kami" },
               { href: "/pesanan", label: "Cek status pesanan" },
+              { href: "/privasi", label: "Kebijakan privasi" },
             ].map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="text-cream/80 hover:text-white">

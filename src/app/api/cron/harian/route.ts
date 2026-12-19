@@ -1,16 +1,13 @@
 import { NextResponse } from "next/server";
+import { cronAuthorized } from "@/lib/cron-auth";
+import { logSecurityEvent } from "@/lib/security-log";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
-function authorized(request: Request): boolean {
-  const secret = process.env.CRON_SECRET;
-  if (!secret) return true;
-  return request.headers.get("authorization") === `Bearer ${secret}`;
-}
-
 export async function GET(request: Request) {
-  if (!authorized(request)) {
+  if (!cronAuthorized(request)) {
+    logSecurityEvent("cron_unauthorized", { job: "harian" });
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
   const supabase = createSupabaseAdminClient();
@@ -19,7 +16,9 @@ export async function GET(request: Request) {
   }
   const { data, error } = await supabase.rpc("reset_daily_stock");
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    logSecurityEvent("cron_failed", { job: "harian", code: error.code ?? null });
+    return NextResponse.json({ error: "Cron gagal dijalankan." }, { status: 500 });
   }
+  logSecurityEvent("cron_reset_daily_stock", { reset: Number(data ?? 0) });
   return NextResponse.json({ reset: data ?? 0 });
 }

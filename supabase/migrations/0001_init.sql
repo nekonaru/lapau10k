@@ -282,6 +282,14 @@ begin
   if v_nama = '' or v_hp = '' then
     raise exception 'Nama dan nomor HP wajib diisi.';
   end if;
+  if length(v_nama) > 100 or length(v_hp) > 20 or length(v_alamat) > 500 then
+    raise exception 'Data pemesan terlalu panjang.';
+  end if;
+  if length(coalesce(payload->>'patokan', '')) > 200
+     or length(coalesce(payload->>'catatan', '')) > 500
+     or length(coalesce(payload->>'link_peta', '')) > 500 then
+    raise exception 'Data pesanan terlalu panjang.';
+  end if;
   if v_metode not in ('antar', 'ambil') then
     raise exception 'Metode pengantaran tidak valid.';
   end if;
@@ -656,6 +664,22 @@ begin
     raise exception 'Data pengajuan belum lengkap.';
   end if;
 
+  if length(payload->>'nama_mitra') > 150
+     or length(payload->>'no_wa') > 20
+     or length(coalesce(payload->>'alamat', '')) > 300
+     or length(payload->>'nama_produk') > 150
+     or length(payload->>'jenis_produk') > 100
+     or length(coalesce(payload->>'deskripsi', '')) > 1000
+     or length(coalesce(payload->>'komposisi', '')) > 1000 then
+    raise exception 'Data pengajuan terlalu panjang.';
+  end if;
+
+  if (select count(*) from partner_submissions
+      where no_wa = payload->>'no_wa'
+        and created_at > now() - interval '1 hour') >= 3 then
+    raise exception 'Terlalu banyak pengajuan dari nomor ini. Coba lagi nanti.';
+  end if;
+
   v_val := validate_product_submission(
     payload->>'nama_produk',
     payload->>'jenis_produk',
@@ -757,10 +781,40 @@ alter table public.order_status_history enable row level security;
 alter table public.partner_payouts enable row level security;
 alter table public.order_counters enable row level security;
 
+-- Public catalog view: safe columns only, no partner cost. Owned by the
+-- migration role, so it can read the base tables and join partner names.
+create or replace view public.public_catalog
+with (security_invoker = false)
+as
+select
+  p.id,
+  p.category_id,
+  p.nama,
+  p.slug,
+  p.jenis_produk,
+  p.deskripsi,
+  p.harga_jual,
+  p.stok_harian,
+  p.tersedia_hari_ini,
+  p.foto_url,
+  p.status,
+  p.created_at,
+  c.nama as category_nama,
+  c.slug as category_slug,
+  pt.nama as partner_nama
+from public.products p
+left join public.categories c on c.id = p.category_id
+left join public.partners pt on pt.id = p.partner_id
+where p.status <> 'arsip';
+
+revoke all on public.public_catalog from anon, authenticated;
+grant select on public.public_catalog to anon, authenticated;
+
 create policy "public read categories" on public.categories for select using (true);
 create policy "admin manages categories" on public.categories for all using (public.is_admin()) with check (public.is_admin());
 
-create policy "public reads active products" on public.products for select using (status <> 'arsip');
+-- Products are admin-only at the table level. The public reads the safe view
+-- below, which never exposes partner cost (harga_mitra).
 create policy "admin manages products" on public.products for all using (public.is_admin()) with check (public.is_admin());
 
 create policy "public reads zones" on public.shipping_zones for select using (true);
@@ -835,5 +889,3 @@ create policy "admin reads private files" on storage.objects
   for select using (bucket_id in ('pengajuan', 'bukti') and public.is_admin());
 create policy "admin writes private files" on storage.objects
   for insert with check (bucket_id in ('pengajuan', 'bukti') and public.is_admin());
-create policy "public uploads submission photos" on storage.objects
-  for insert with check (bucket_id = 'pengajuan');

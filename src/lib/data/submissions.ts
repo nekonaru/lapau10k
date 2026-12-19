@@ -90,7 +90,16 @@ export async function createSubmission(
       foto_url: input.foto_url ?? "",
     },
   });
-  if (error) return { ok: false, error: error.message };
+  if (error) {
+    console.error("submit_partner_submission failed", { code: error.code });
+    return {
+      ok: false,
+      error:
+        error.code === "P0001"
+          ? error.message
+          : "Pengajuan gagal dikirim. Coba lagi atau hubungi admin.",
+    };
+  }
   const result = data as { id: string; validasi: SimilarityOutcome };
   return { ok: true, validasi: result.validasi };
 }

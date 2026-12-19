@@ -14,11 +14,11 @@ export interface ProductFormState {
 }
 
 const schema = z.object({
-  nama: z.string().trim().min(2, "Nama produk wajib diisi."),
-  jenis_produk: z.string().trim().min(2, "Jenis produk wajib diisi."),
-  category_id: z.string().trim().optional(),
-  partner_id: z.string().trim().optional(),
-  deskripsi: z.string().trim().optional(),
+  nama: z.string().trim().min(2, "Nama produk wajib diisi.").max(150),
+  jenis_produk: z.string().trim().min(2, "Jenis produk wajib diisi.").max(100),
+  category_id: z.string().trim().max(64).optional(),
+  partner_id: z.string().trim().max(64).optional(),
+  deskripsi: z.string().trim().max(2000).optional(),
   harga_mitra: z.coerce.number().min(0).max(10000, "Harga mitra maksimal Rp10.000."),
   harga_jual: z.coerce.number().min(1000),
   stok_default: z.coerce.number().int().min(0).max(1000),

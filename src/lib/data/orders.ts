@@ -26,7 +26,16 @@ export async function createOrder(input: OrderInput): Promise<CreateOrderResult>
   const supabase = await createSupabaseServerClient();
   if (!supabase) return createDemoOrder(input);
   const { data, error } = await supabase.rpc("create_order", { payload: input });
-  if (error) return { ok: false, error: error.message };
+  if (error) {
+    console.error("create_order failed", { code: error.code });
+    return {
+      ok: false,
+      error:
+        error.code === "P0001"
+          ? error.message
+          : "Pesanan gagal dibuat. Coba lagi atau hubungi admin lewat WhatsApp.",
+    };
+  }
   const result = data as { kode: string; token: string };
   return { ok: true, kode: result.kode, token: result.token };
 }

@@ -33,7 +33,7 @@ export async function simpanPengaturan(formData: FormData): Promise<void> {
   const { supabase } = await requireAdminContext();
   const rows: Array<{ key: string; value: string }> = SETTING_KEYS.map((key) => ({
     key,
-    value: String(formData.get(key) ?? "").trim(),
+    value: String(formData.get(key) ?? "").trim().slice(0, 500),
   }));
   rows.push({
     key: "toko_buka",

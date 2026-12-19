@@ -252,7 +252,7 @@ export function CheckoutForm({
         </Button>
         <p className="mt-3 text-xs text-brown/50">
           Pesanan disimpan dulu, lalu kamu diarahkan ke halaman pembayaran dan
-          WhatsApp. <Link href="/tentang" className="underline">Kebijakan data</Link>.
+          WhatsApp. <Link href="/privasi" className="underline">Kebijakan privasi</Link>.
         </p>
       </aside>
     </form>
