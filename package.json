@@ -1,7 +1,8 @@
 {
   "name": "lapau10000",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "description": "A mobile-first catalog and ordering site for a Rp10.000 food court with consigned UMKM products.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
