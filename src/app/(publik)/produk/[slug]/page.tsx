@@ -1,0 +1,135 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { AddToCart } from "@/components/add-to-cart";
+import { ProductCard } from "@/components/product-card";
+import { Badge } from "@/components/ui/badge";
+import { formatRupiah } from "@/lib/format";
+import { getProductBySlug, getProducts } from "@/lib/data/catalog";
+import { isProductAvailable } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+  if (!product) return { title: "Produk tidak ditemukan" };
+  return {
+    title: product.nama,
+    description:
+      product.deskripsi ??
+      `${product.nama} di Lapau 10.000, serba Rp10.000.`,
+  };
+}
+
+export default async function ProductPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+  if (!product) notFound();
+
+  const available = isProductAvailable(product);
+  const related = (await getProducts({ kategori: product.categories?.slug }))
+    .filter((entry) => entry.id !== product.id)
+    .slice(0, 4);
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10">
+      <nav className="text-xs text-brown/50">
+        <Link href="/" className="hover:text-orange">
+          Beranda
+        </Link>{" "}
+        /{" "}
+        <Link href="/katalog" className="hover:text-orange">
+          Katalog
+        </Link>{" "}
+        / <span className="text-brown">{product.nama}</span>
+      </nav>
+
+      <div className="mt-6 grid gap-8 lg:grid-cols-2">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-brown/10 bg-cream-deep">
+          {product.foto_url ? (
+            <Image
+              src={product.foto_url}
+              alt={product.nama}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+              priority
+            />
+          ) : (
+            <span className="grid h-full place-items-center font-display text-5xl text-brown/25">
+              10K
+            </span>
+          )}
+        </div>
+
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="brown">{product.categories?.nama ?? "Menu"}</Badge>
+            <Badge tone={available ? "leaf" : "neutral"}>
+              {available ? `Tersedia, stok ${product.stok_harian}` : "Habis hari ini"}
+            </Badge>
+          </div>
+          <h1 className="mt-3 font-display text-3xl font-bold sm:text-4xl">
+            {product.nama}
+          </h1>
+          {product.partners?.nama ? (
+            <p className="mt-1 text-sm text-brown/60">
+              Dititipkan oleh {product.partners.nama}
+            </p>
+          ) : null}
+          <p className="mt-4 inline-flex rounded-full bg-leaf-soft px-4 py-1.5 font-display text-xl font-bold text-leaf">
+            {formatRupiah(product.harga_jual)}
+          </p>
+          {product.deskripsi ? (
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-brown/75">
+              {product.deskripsi}
+            </p>
+          ) : null}
+
+          <div className="mt-6">
+            <AddToCart product={product} available={available} />
+          </div>
+
+          <dl className="mt-8 grid gap-3 rounded-2xl border border-brown/10 bg-white p-4 text-sm sm:grid-cols-2">
+            <div>
+              <dt className="text-brown/50">Jenis produk</dt>
+              <dd className="font-semibold">{product.jenis_produk || "-"}</dd>
+            </div>
+            <div>
+              <dt className="text-brown/50">Harga</dt>
+              <dd className="font-semibold">Seragam Rp10.000</dd>
+            </div>
+            <div>
+              <dt className="text-brown/50">Stok hari ini</dt>
+              <dd className="font-semibold">{product.stok_harian} porsi</dd>
+            </div>
+            <div>
+              <dt className="text-brown/50">Pengiriman</dt>
+              <dd className="font-semibold">GoSend per gelombang atau ambil di tempat</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      {related.length > 0 ? (
+        <section className="mt-14">
+          <h2 className="font-display text-2xl font-bold">Menu lain di kategori ini</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((entry) => (
+              <ProductCard key={entry.id} product={entry} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </div>
+  );
+}

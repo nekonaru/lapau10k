@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Ilustrasi jajanan">
+  <rect width="640" height="480" fill="#FBF4E6"/>
+  <circle cx="320" cy="250" r="150" fill="#DCE8CF"/>
+  <circle cx="320" cy="250" r="118" fill="#FFFFFF"/>
+  <ellipse cx="282" cy="262" rx="46" ry="30" fill="#F5C77E"/>
+  <ellipse cx="350" cy="240" rx="44" ry="28" fill="#E8A54B"/>
+  <ellipse cx="330" cy="292" rx="42" ry="26" fill="#D98A2E"/>
+  <circle cx="268" cy="250" r="5" fill="#3E2716"/>
+  <circle cx="340" cy="232" r="4" fill="#3E2716"/>
+  <circle cx="322" cy="284" r="4" fill="#3E2716"/>
+  <text x="320" y="430" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#3E2716">Lapau 10.000</text>
+</svg>
