@@ -253,15 +253,14 @@ lapau10000/
 │   └── lib/
 │       ├── data/                  # query Supabase dan pintu masuk data
 │       ├── demo/                  # data contoh untuk mode demo
-│       ├── supabase/              # client browser, server, dan service role
+│       ├── supabase/              # client server dan service role
 │       ├── similarity.ts          # normalisasi dan skor trigram
 │       └── whatsapp.ts            # normalisasi nomor dan penyusun pesan
 ├── supabase/
-│   ├── migrations/                # skema, RLS, fungsi, seed
+│   ├── migrations/                # skema, RLS, fungsi, seed, job cron
 │   └── README.md                  # langkah setup Supabase
 ├── tests/                         # unit test Vitest
 ├── scripts/smoke.mjs              # menjalankan app lalu mengecek halaman utama
-├── vercel.json                    # jadwal cron
 ├── README.md                      # dokumentasi utama (Inggris)
 └── README.id.md                   # dokumentasi (Bahasa Indonesia)
 ```

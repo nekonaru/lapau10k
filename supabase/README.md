@@ -11,4 +11,4 @@
       ```
    3. Repeat per shift account. Each shift can have its own login.
 4. Storage buckets are created by the migration: `produk` (public), `qris` (public), `pengajuan` (private), `bukti` (private).
-5. Scheduled jobs run from Vercel cron (`vercel.json`), calling `/api/cron/kadaluwarsa` and `/api/cron/harian`. Set `CRON_SECRET` and `SUPABASE_SERVICE_ROLE_KEY` in the hosting environment. Without a Supabase account the app runs in demo mode with sample data.
+5. Scheduled jobs (expiry every 15 minutes, daily stock reset) run with pg_cron inside Supabase, see `0005_cron_jobs.sql`. Enable pg_cron in Database, Extensions if that migration fails. The `/api/cron/*` endpoints stay available for manual or external triggering with `CRON_SECRET`. Without a Supabase account the app runs in demo mode with sample data.
