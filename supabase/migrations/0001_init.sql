@@ -2,7 +2,6 @@
 -- Run with: supabase db push, or paste into the Supabase SQL editor.
 
 create extension if not exists pg_trgm;
-create extension if not exists pgcrypto;
 
 -- ---------------------------------------------------------------------------
 -- Helpers
@@ -269,7 +268,7 @@ declare
   v_batas int := coalesce(nullif(setting_value('batas_bayar_menit', '180'), '')::int, 180);
   v_kode_unik int := floor(random() * 900 + 100)::int;
   v_kode text;
-  v_token text := encode(gen_random_bytes(12), 'hex');
+  v_token text := substr(replace(gen_random_uuid()::text, '-', ''), 1, 24);
   v_order_id uuid;
   v_shift_id uuid;
   v_metode text := coalesce(payload->>'metode_antar', 'antar');
