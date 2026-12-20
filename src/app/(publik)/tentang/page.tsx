@@ -14,7 +14,7 @@ export default async function TentangPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange">
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-deep">
         Tentang
       </p>
       <h1 className="mt-1 font-display text-3xl font-bold sm:text-4xl">

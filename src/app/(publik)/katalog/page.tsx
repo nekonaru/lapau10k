@@ -24,16 +24,23 @@ export default async function KatalogPage({
     <div>
       <DemoNotice />
       <div className="mx-auto max-w-6xl px-4 py-10">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange">
-          Katalog
-        </p>
-        <h1 className="mt-1 font-display text-3xl font-bold sm:text-4xl">
-          Menu hari ini
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm text-brown/70">
-          Semua menu serba Rp10.000 per porsi. Stok direset setiap hari, jadi
-          yang tampil di sini adalah sisa stok hari ini.
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-deep">
+              Katalog
+            </p>
+            <h1 className="mt-1 font-display text-3xl font-bold sm:text-4xl">
+              Menu hari ini
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm text-brown/70">
+              Semua menu serba Rp10.000 per porsi. Stok direset setiap hari,
+              jadi yang tampil di sini adalah sisa stok hari ini.
+            </p>
+          </div>
+          <p aria-live="polite" className="text-sm text-brown/50">
+            {products.length} produk
+          </p>
+        </div>
 
         <form method="get" className="mt-6 flex max-w-xl gap-2">
           {kategori ? (
@@ -51,10 +58,10 @@ export default async function KatalogPage({
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
             href={q ? `/katalog?q=${encodeURIComponent(q)}` : "/katalog"}
-            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${
+            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
               kategori
-                ? "border-brown/15 bg-white hover:border-orange hover:text-orange"
-                : "border-orange bg-orange text-white"
+                ? "border-brown/15 bg-white hover:border-orange-deep hover:text-orange-deep"
+                : "border-orange-deep bg-orange-deep text-white"
             }`}
           >
             Semua
@@ -68,10 +75,10 @@ export default async function KatalogPage({
               <Link
                 key={category.id}
                 href={`/katalog?${params.toString()}`}
-                className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${
+                className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
                   active
-                    ? "border-orange bg-orange text-white"
-                    : "border-brown/15 bg-white hover:border-orange hover:text-orange"
+                    ? "border-orange-deep bg-orange-deep text-white"
+                    : "border-brown/15 bg-white hover:border-orange-deep hover:text-orange-deep"
                 }`}
               >
                 {category.nama}
@@ -90,22 +97,17 @@ export default async function KatalogPage({
             </p>
             <Link
               href="/katalog"
-              className="mt-4 inline-block text-sm font-semibold text-orange hover:underline"
+              className="mt-4 inline-block text-sm font-semibold text-orange-deep hover:underline"
             >
               Reset filter
             </Link>
           </div>
         ) : (
-          <>
-            <p className="mt-8 text-xs text-brown/50">
-              {products.length} produk ditemukan
-            </p>
-            <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {products.map((product, index) => (
+              <ProductCard key={product.id} product={product} priority={index === 0} />
+            ))}
+          </div>
         )}
       </div>
     </div>

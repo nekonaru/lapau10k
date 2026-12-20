@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 type Tone = "orange" | "leaf" | "brown" | "neutral" | "red";
 
 const tones: Record<Tone, string> = {
-  orange: "bg-orange/10 text-orange",
-  leaf: "bg-leaf-soft text-leaf",
+  orange: "bg-orange/10 text-orange-deep",
+  leaf: "bg-leaf-soft text-leaf-deep",
   brown: "bg-brown/10 text-brown",
-  neutral: "bg-brown/5 text-brown/60",
+  neutral: "bg-brown/5 text-brown/70",
   red: "bg-red-100 text-red-700",
 };
 

@@ -14,7 +14,7 @@ export default async function PrivacyPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange">
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-deep">
         Privasi
       </p>
       <h1 className="mt-1 font-display text-3xl font-bold">Kebijakan privasi</h1>
@@ -72,7 +72,7 @@ export default async function PrivacyPage() {
         {contact ? (
           <p>
             Pertanyaan soal data:{" "}
-            <a href={contact} className="font-semibold text-orange underline">
+            <a href={contact} className="font-semibold text-orange-deep underline">
               hubungi admin via WhatsApp
             </a>
             .

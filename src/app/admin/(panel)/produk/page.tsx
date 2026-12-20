@@ -116,7 +116,7 @@ export default async function AdminProductsPage({
                 </td>
                 <td className="px-4 py-2">
                   <div className="flex items-center gap-2">
-                    <Link href={`/admin/produk/${product.id}`} className="text-sm font-semibold text-orange hover:underline">
+                    <Link href={`/admin/produk/${product.id}`} className="text-sm font-semibold text-orange-deep hover:underline">
                       Edit
                     </Link>
                     {product.status !== "arsip" ? (

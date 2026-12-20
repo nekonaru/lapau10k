@@ -28,7 +28,7 @@ export function PartnerForm({ categories }: { categories: Category[] }) {
   return (
     <form action={formAction} className="space-y-8">
       {state.success && validasi ? (
-        <div className={`rounded-3xl border p-5 ${resultStyles[validasi.hasil]}`}>
+        <div className={`animate-rise rounded-3xl border p-5 ${resultStyles[validasi.hasil]}`}>
           <p className="font-display text-lg font-bold">
             Pengajuan terkirim: {resultLabels[validasi.hasil]}
           </p>
@@ -45,7 +45,7 @@ export function PartnerForm({ categories }: { categories: Category[] }) {
           {validasi.hasil !== "ditolak" && state.waHref ? (
             <a
               href={state.waHref}
-              className="mt-4 inline-flex items-center rounded-full bg-leaf px-5 py-2.5 text-sm font-semibold text-white hover:bg-leaf/90"
+              className="mt-4 inline-flex min-h-11 items-center rounded-full bg-leaf-deep px-5 py-2.5 text-sm font-semibold text-white hover:bg-leaf"
             >
               Lanjut ke WhatsApp
             </a>

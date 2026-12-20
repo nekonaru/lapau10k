@@ -42,19 +42,19 @@ export default async function ProductPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <nav className="text-xs text-brown/50">
-        <Link href="/" className="hover:text-orange">
+      <nav aria-label="Breadcrumb" className="text-xs text-brown/50">
+        <Link href="/" className="hover:text-orange-deep">
           Beranda
         </Link>{" "}
         /{" "}
-        <Link href="/katalog" className="hover:text-orange">
+        <Link href="/katalog" className="hover:text-orange-deep">
           Katalog
         </Link>{" "}
         / <span className="text-brown">{product.nama}</span>
       </nav>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-2">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-brown/10 bg-cream-deep">
+      <div className="mt-6 grid gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="animate-rise relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-brown/10 bg-cream-deep">
           {product.foto_url ? (
             <Image
               src={product.foto_url}
@@ -71,11 +71,13 @@ export default async function ProductPage({
           )}
         </div>
 
-        <div>
+        <div className="animate-rise delay-1">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="brown">{product.categories?.nama ?? "Menu"}</Badge>
             <Badge tone={available ? "leaf" : "neutral"}>
-              {available ? `Tersedia, stok ${product.stok_harian}` : "Habis hari ini"}
+              {available
+                ? `Tersedia, sisa ${product.stok_harian}`
+                : "Habis hari ini"}
             </Badge>
           </div>
           <h1 className="mt-3 font-display text-3xl font-bold sm:text-4xl">
@@ -86,9 +88,14 @@ export default async function ProductPage({
               Dititipkan oleh {product.partners.nama}
             </p>
           ) : null}
-          <p className="mt-4 inline-flex rounded-full bg-leaf-soft px-4 py-1.5 font-display text-xl font-bold text-leaf">
-            {formatRupiah(product.harga_jual)}
-          </p>
+
+          <div className="mt-4 flex items-baseline gap-2">
+            <p className="font-display text-3xl font-bold text-brown">
+              {formatRupiah(product.harga_jual)}
+            </p>
+            <span className="text-sm text-brown/50">per porsi</span>
+          </div>
+
           {product.deskripsi ? (
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-brown/75">
               {product.deskripsi}
@@ -99,7 +106,7 @@ export default async function ProductPage({
             <AddToCart product={product} available={available} />
           </div>
 
-          <dl className="mt-8 grid gap-3 rounded-2xl border border-brown/10 bg-white p-4 text-sm sm:grid-cols-2">
+          <dl className="mt-8 grid gap-4 rounded-2xl border border-brown/10 bg-white p-5 text-sm sm:grid-cols-2">
             <div>
               <dt className="text-brown/50">Jenis produk</dt>
               <dd className="font-semibold">{product.jenis_produk || "-"}</dd>
@@ -114,7 +121,9 @@ export default async function ProductPage({
             </div>
             <div>
               <dt className="text-brown/50">Pengiriman</dt>
-              <dd className="font-semibold">GoSend per gelombang atau ambil di tempat</dd>
+              <dd className="font-semibold">
+                GoSend per gelombang atau ambil di tempat
+              </dd>
             </div>
           </dl>
         </div>
@@ -122,7 +131,9 @@ export default async function ProductPage({
 
       {related.length > 0 ? (
         <section className="mt-14">
-          <h2 className="font-display text-2xl font-bold">Menu lain di kategori ini</h2>
+          <h2 className="font-display text-2xl font-bold">
+            Menu lain di kategori ini
+          </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((entry) => (
               <ProductCard key={entry.id} product={entry} />

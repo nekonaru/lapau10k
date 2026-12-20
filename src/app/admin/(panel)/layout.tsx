@@ -18,7 +18,7 @@ export default async function AdminPanelLayout({
       <header className="border-b border-brown/10 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
           <div className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-orange font-display text-xs font-bold text-white">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-orange-deep font-display text-xs font-bold text-white">
               10K
             </span>
             <div>

@@ -87,7 +87,7 @@ export default async function AdminOrderDetailPage({
   return (
     <div className="space-y-4">
       <div>
-        <Link href="/admin/pesanan" className="text-sm text-brown/50 hover:text-orange">
+        <Link href="/admin/pesanan" className="text-sm text-brown/50 hover:text-orange-deep">
           Kembali ke pesanan
         </Link>
         <div className="mt-1 flex flex-wrap items-center gap-3">
@@ -145,7 +145,7 @@ export default async function AdminOrderDetailPage({
                 <div className="sm:col-span-2">
                   <dt className="text-brown/50">Titik lokasi</dt>
                   <dd>
-                    <a href={mapUrl} target="_blank" rel="noreferrer" className="text-orange underline">
+                    <a href={mapUrl} target="_blank" rel="noreferrer" className="text-orange-deep underline">
                       Buka peta
                     </a>
                   </dd>
@@ -209,7 +209,7 @@ export default async function AdminOrderDetailPage({
               </div>
               <div className="flex justify-between text-base font-bold">
                 <dt>Total</dt>
-                <dd className="text-orange">{formatRupiah(Number(order.total))}</dd>
+                <dd className="text-orange-deep">{formatRupiah(Number(order.total))}</dd>
               </div>
             </dl>
           </section>
@@ -274,7 +274,7 @@ export default async function AdminOrderDetailPage({
             <div className="mt-4 border-t border-brown/10 pt-3">
               <p className="text-xs font-semibold text-brown/60">Bukti transfer</p>
               {buktiUrl ? (
-                <a href={buktiUrl} target="_blank" rel="noreferrer" className="mt-1 block text-sm text-orange underline">
+                <a href={buktiUrl} target="_blank" rel="noreferrer" className="mt-1 block text-sm text-orange-deep underline">
                   Lihat bukti yang diunggah
                 </a>
               ) : (

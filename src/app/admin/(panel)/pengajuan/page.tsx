@@ -53,7 +53,7 @@ export default async function AdminSubmissionsPage({
         <Button type="submit" variant="outline">
           Filter
         </Button>
-        <Link href="/admin/pengajuan" className="self-center text-sm text-brown/50 hover:text-orange">
+        <Link href="/admin/pengajuan" className="self-center text-sm text-brown/50 hover:text-orange-deep">
           Reset
         </Link>
       </form>
@@ -74,7 +74,7 @@ export default async function AdminSubmissionsPage({
             {submissions.map((submission) => (
               <tr key={submission.id} className="hover:bg-cream/60">
                 <td className="px-4 py-2">
-                  <Link href={`/admin/pengajuan/${submission.id}`} className="font-semibold hover:text-orange">
+                  <Link href={`/admin/pengajuan/${submission.id}`} className="font-semibold hover:text-orange-deep">
                     {submission.nama_produk}
                   </Link>
                   <p className="text-xs text-brown/50">{submission.jenis_produk}</p>

@@ -109,7 +109,7 @@ export function OrderStatusView({
             </div>
             <div className="flex justify-between text-base font-bold">
               <dt>Total transfer</dt>
-              <dd className="text-orange">{formatRupiah(order.total)}</dd>
+              <dd className="text-orange-deep">{formatRupiah(order.total)}</dd>
             </div>
           </dl>
         </section>
@@ -142,7 +142,7 @@ export function OrderStatusView({
               <div className="sm:col-span-2">
                 <dt className="text-brown/50">Titik lokasi</dt>
                 <dd>
-                  <a href={mapUrl} className="text-orange underline" target="_blank" rel="noreferrer">
+                  <a href={mapUrl} className="text-orange-deep underline" target="_blank" rel="noreferrer">
                     Buka di peta
                   </a>
                 </dd>

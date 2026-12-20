@@ -67,7 +67,7 @@ export default async function SubmissionDetailPage({
   return (
     <div className="space-y-4">
       <div>
-        <Link href="/admin/pengajuan" className="text-sm text-brown/50 hover:text-orange">
+        <Link href="/admin/pengajuan" className="text-sm text-brown/50 hover:text-orange-deep">
           Kembali ke pengajuan
         </Link>
         <div className="mt-1 flex flex-wrap items-center gap-2">
@@ -124,7 +124,7 @@ export default async function SubmissionDetailPage({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <section className="rounded-2xl border border-orange/30 bg-white p-4">
-              <h2 className="text-xs font-bold uppercase tracking-wide text-orange">
+              <h2 className="text-xs font-bold uppercase tracking-wide text-orange-deep">
                 Diajukan
               </h2>
               {fotoUrl ? (
@@ -161,7 +161,7 @@ export default async function SubmissionDetailPage({
                   <p className="text-sm text-brown/60">Kategori: {similar.categories?.nama ?? "-"}</p>
                   <p className="text-sm text-brown/60">Harga jual: {formatRupiah(Number(similar.harga_jual))}</p>
                   <p className="text-sm text-brown/60">Mitra: {similar.partners?.nama ?? "-"}</p>
-                  <Link href={`/admin/produk/${similar.id}`} className="mt-2 inline-block text-sm font-semibold text-orange hover:underline">
+                  <Link href={`/admin/produk/${similar.id}`} className="mt-2 inline-block text-sm font-semibold text-orange-deep hover:underline">
                     Buka produk
                   </Link>
                 </>

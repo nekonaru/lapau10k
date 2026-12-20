@@ -53,7 +53,7 @@ export default async function PesananPage({
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange">
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-deep">
         Lacak
       </p>
       <h1 className="mt-1 font-display text-3xl font-bold">Status pesanan</h1>

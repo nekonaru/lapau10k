@@ -69,7 +69,7 @@ export function CheckoutForm({
         ) : null}
 
         <section className="rounded-3xl border border-brown/10 bg-white p-5">
-          <h2 className="font-display text-lg font-semibold">Data pemesan</h2>
+          <h2 className="font-display text-lg font-semibold">1. Data pemesan</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <Field label="Nama lengkap" htmlFor="nama" required>
               <Input id="nama" name="nama" required minLength={2} placeholder="Nama pembeli" />
@@ -87,7 +87,7 @@ export function CheckoutForm({
         </section>
 
         <section className="rounded-3xl border border-brown/10 bg-white p-5">
-          <h2 className="font-display text-lg font-semibold">Pengantaran</h2>
+          <h2 className="font-display text-lg font-semibold">2. Pengantaran</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {(
               [
@@ -97,9 +97,9 @@ export function CheckoutForm({
             ).map(([value, label, hint]) => (
               <label
                 key={value}
-                className={`cursor-pointer rounded-2xl border p-4 text-sm transition ${
+                className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 text-sm transition ${
                   metode === value
-                    ? "border-orange bg-orange/5"
+                    ? "border-orange-deep bg-orange/5"
                     : "border-brown/15 hover:border-brown/30"
                 }`}
               >
@@ -109,10 +109,12 @@ export function CheckoutForm({
                   value={value}
                   checked={metode === value}
                   onChange={() => setMetode(value)}
-                  className="sr-only"
+                  className="mt-0.5 h-4 w-4 accent-orange-deep"
                 />
-                <span className="font-semibold">{label}</span>
-                <span className="mt-1 block text-xs text-brown/60">{hint}</span>
+                <span>
+                  <span className="font-semibold">{label}</span>
+                  <span className="mt-1 block text-xs text-brown/60">{hint}</span>
+                </span>
               </label>
             ))}
           </div>
@@ -231,7 +233,7 @@ export function CheckoutForm({
           </div>
           <div className="flex justify-between border-t border-brown/10 pt-3 text-base">
             <dt className="font-semibold">Perkiraan total</dt>
-            <dd className="font-display text-lg font-bold text-orange">
+            <dd className="font-display text-lg font-bold text-orange-deep">
               {formatRupiah(subtotal + ongkir)}
             </dd>
           </div>

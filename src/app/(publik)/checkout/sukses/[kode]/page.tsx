@@ -8,7 +8,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { getOrderStatus } from "@/lib/data/orders";
 import { getSettings } from "@/lib/data/settings";
 import { siteUrl } from "@/lib/env";
-import { formatDateTime, formatRupiah } from "@/lib/format";
+import { formatDateTime, formatRupiah, safeHttpUrl } from "@/lib/format";
 import { buildOrderMessage, waLink } from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
@@ -37,12 +37,13 @@ export default async function CheckoutSuccessPage({
   const wa = waLink(shift_wa || settings.no_wa_utama, buildOrderMessage(order, items, statusUrl));
   const hasBank = Boolean(settings.bank_nama && settings.bank_no_rekening);
   const expired = order.status_pembayaran === "kedaluwarsa";
+  const mapUrl = safeHttpUrl(order.link_peta);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
       <ClearCart />
       <div className="rounded-[2rem] border border-leaf/20 bg-leaf-soft/60 px-6 py-8 text-center">
-        <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-leaf text-xl font-bold text-white">
+        <span className="animate-pop mx-auto grid h-14 w-14 place-items-center rounded-full bg-leaf-deep text-2xl font-bold text-white">
           ✓
         </span>
         <h1 className="mt-3 font-display text-3xl font-bold">Pesanan dibuat</h1>
@@ -90,7 +91,7 @@ export default async function CheckoutSuccessPage({
               </div>
               <div className="flex justify-between text-base font-bold">
                 <dt>Total transfer</dt>
-                <dd className="text-orange">{formatRupiah(order.total)}</dd>
+                <dd className="text-orange-deep">{formatRupiah(order.total)}</dd>
               </div>
             </dl>
             <div className="mt-3 flex justify-end">
@@ -114,8 +115,8 @@ export default async function CheckoutSuccessPage({
                     order.patokan ? ` (${order.patokan})` : ""
                   }`}
             </p>
-            {order.link_peta ? (
-              <a href={order.link_peta} target="_blank" rel="noreferrer" className="mt-1 inline-block text-orange underline">
+            {mapUrl ? (
+              <a href={mapUrl} target="_blank" rel="noreferrer" className="mt-1 inline-block text-orange-deep underline">
                 Lihat titik lokasi
               </a>
             ) : null}
@@ -127,7 +128,7 @@ export default async function CheckoutSuccessPage({
             <p className="text-xs font-bold uppercase tracking-wide text-brown/50">
               Total transfer
             </p>
-            <p className="font-display text-3xl font-bold text-orange">
+            <p className="font-display text-3xl font-bold text-orange-deep">
               {formatRupiah(order.total)}
             </p>
             <p className="mt-1 text-xs text-brown/60">
@@ -140,9 +141,12 @@ export default async function CheckoutSuccessPage({
               {hasBank ? (
                 <>
                   <p className="text-xs text-brown/50">Transfer ke</p>
-                  <p className="font-semibold">
-                    {settings.bank_nama} {settings.bank_no_rekening}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="font-semibold">
+                      {settings.bank_nama} {settings.bank_no_rekening}
+                    </p>
+                    <CopyButton text={settings.bank_no_rekening} label="Salin" />
+                  </div>
                   <p className="text-xs text-brown/60">
                     a.n. {settings.rekening_atas_nama || "-"}
                   </p>
@@ -167,12 +171,26 @@ export default async function CheckoutSuccessPage({
                   </div>
                 </div>
               ) : null}
+              <ol className="mt-4 space-y-1.5 border-t border-brown/10 pt-3 text-xs text-brown/70">
+                <li>
+                  <strong className="text-brown">1.</strong> Transfer sesuai
+                  total, termasuk 3 digit kode unik.
+                </li>
+                <li>
+                  <strong className="text-brown">2.</strong> Kirim bukti
+                  transfer lewat WhatsApp.
+                </li>
+                <li>
+                  <strong className="text-brown">3.</strong> Admin menandai
+                  lunas, pesanan diproses.
+                </li>
+              </ol>
             </div>
 
             {wa && !expired ? (
               <a
                 href={wa}
-                className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-leaf px-5 py-3 text-sm font-semibold text-white hover:bg-leaf/90"
+                className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-leaf-deep px-5 py-3 text-sm font-semibold text-white hover:bg-leaf"
               >
                 Lanjut ke WhatsApp
               </a>
@@ -195,7 +213,7 @@ export default async function CheckoutSuccessPage({
             </p>
             <Link
               href={`/pesanan/${order.kode}?token=${token}`}
-              className="mt-2 inline-block text-sm font-semibold text-orange hover:underline"
+              className="mt-2 inline-block text-sm font-semibold text-orange-deep hover:underline"
             >
               Buka status pesanan
             </Link>

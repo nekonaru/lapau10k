@@ -58,7 +58,7 @@ export default async function AdminDashboardPage() {
     ]);
 
   const stats = [
-    { label: "Menunggu pembayaran", value: menungguBayar, href: "/admin/pesanan?bayar=menunggu", tone: "bg-orange/10 text-orange" },
+    { label: "Menunggu pembayaran", value: menungguBayar, href: "/admin/pesanan?bayar=menunggu", tone: "bg-orange/10 text-orange-deep" },
     { label: "Dibayar, siap proses", value: siapKirim, href: "/admin/pesanan?bayar=dibayar", tone: "bg-leaf-soft text-leaf" },
     { label: "Pengajuan baru", value: pengajuanBaru, href: "/admin/pengajuan", tone: "bg-brown/10 text-brown" },
     { label: "Produk aktif", value: produkAktif, href: "/admin/produk", tone: "bg-cream-deep text-brown" },
@@ -91,7 +91,7 @@ export default async function AdminDashboardPage() {
       <section className="rounded-2xl border border-brown/10 bg-white">
         <div className="flex items-center justify-between border-b border-brown/10 px-4 py-3">
           <h2 className="font-display text-lg font-semibold">Pesanan terbaru</h2>
-          <Link href="/admin/pesanan" className="text-sm font-semibold text-orange hover:underline">
+          <Link href="/admin/pesanan" className="text-sm font-semibold text-orange-deep hover:underline">
             Semua
           </Link>
         </div>
@@ -110,7 +110,7 @@ export default async function AdminDashboardPage() {
               {(latestOrders.data ?? []).map((order) => (
                 <tr key={order.id} className="hover:bg-cream/60">
                   <td className="px-4 py-2 font-semibold">
-                    <Link href={`/admin/pesanan/${order.id}`} className="hover:text-orange">
+                    <Link href={`/admin/pesanan/${order.id}`} className="hover:text-orange-deep">
                       {order.kode}
                     </Link>
                   </td>
@@ -142,7 +142,7 @@ export default async function AdminDashboardPage() {
       <section className="rounded-2xl border border-brown/10 bg-white">
         <div className="flex items-center justify-between border-b border-brown/10 px-4 py-3">
           <h2 className="font-display text-lg font-semibold">Pengajuan mitra terbaru</h2>
-          <Link href="/admin/pengajuan" className="text-sm font-semibold text-orange hover:underline">
+          <Link href="/admin/pengajuan" className="text-sm font-semibold text-orange-deep hover:underline">
             Semua
           </Link>
         </div>
@@ -150,7 +150,7 @@ export default async function AdminDashboardPage() {
           {(latestSubmissions.data ?? []).map((submission) => (
             <li key={submission.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
               <div>
-                <Link href={`/admin/pengajuan/${submission.id}`} className="font-semibold hover:text-orange">
+                <Link href={`/admin/pengajuan/${submission.id}`} className="font-semibold hover:text-orange-deep">
                   {submission.nama_produk}
                 </Link>
                 <p className="text-xs text-brown/50">

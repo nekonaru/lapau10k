@@ -10,16 +10,16 @@ export function buttonClasses(
   className = "",
 ): string {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60";
   const variants: Record<Variant, string> = {
-    primary: "bg-orange text-white hover:bg-orange-soft",
+    primary: "bg-orange-deep text-white hover:bg-orange-dark",
     secondary: "bg-brown text-cream hover:bg-brown-soft",
     outline:
-      "border border-brown/25 bg-white/60 text-brown hover:bg-cream-deep",
-    leaf: "bg-leaf text-white hover:bg-leaf/90",
+      "border border-brown/25 bg-white/70 text-brown hover:border-brown/40 hover:bg-cream-deep",
+    leaf: "bg-leaf-deep text-white hover:bg-leaf",
   };
   const sizes: Record<Size, string> = {
-    sm: "px-4 py-1.5 text-sm",
+    sm: "min-h-10 px-3.5 text-xs",
     md: "px-5 py-2.5 text-sm",
     lg: "px-7 py-3 text-base",
   };

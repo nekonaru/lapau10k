@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui/button";
 export default function NotFound() {
   return (
     <div className="mx-auto flex max-w-xl flex-col items-center px-4 py-24 text-center">
-      <span className="grid h-16 w-16 place-items-center rounded-full bg-orange font-display text-lg font-bold text-white">
+      <span className="grid h-16 w-16 place-items-center rounded-full bg-orange-deep font-display text-lg font-bold text-white">
         10K
       </span>
       <h1 className="mt-5 font-display text-3xl font-bold">Halaman tidak ditemukan</h1>

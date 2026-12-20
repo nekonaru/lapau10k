@@ -30,7 +30,7 @@ export function AddToCart({
         <button
           type="button"
           aria-label="Kurangi jumlah"
-          className="px-4 py-2 text-lg font-bold text-brown/70 hover:text-orange"
+          className="grid h-11 w-11 place-items-center text-lg font-bold text-brown/70 transition-colors hover:text-orange-deep"
           onClick={() => setQty((value) => Math.max(1, value - 1))}
         >
           -
@@ -39,7 +39,7 @@ export function AddToCart({
         <button
           type="button"
           aria-label="Tambah jumlah"
-          className="px-4 py-2 text-lg font-bold text-brown/70 hover:text-orange"
+          className="grid h-11 w-11 place-items-center text-lg font-bold text-brown/70 transition-colors hover:text-orange-deep"
           onClick={() => setQty((value) => Math.min(20, value + 1))}
         >
           +

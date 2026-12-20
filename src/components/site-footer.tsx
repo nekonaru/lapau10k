@@ -14,7 +14,7 @@ export async function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-orange font-display text-xs font-bold text-white">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-orange-deep font-display text-xs font-bold text-white">
               10K
             </span>
             <span className="font-display text-lg font-bold">

@@ -17,7 +17,7 @@ export default async function NewProductPage() {
   return (
     <div className="space-y-4">
       <div>
-        <Link href="/admin/produk" className="text-sm text-brown/50 hover:text-orange">
+        <Link href="/admin/produk" className="text-sm text-brown/50 hover:text-orange-deep">
           Kembali ke produk
         </Link>
         <h1 className="font-display text-2xl font-bold">Tambah produk</h1>

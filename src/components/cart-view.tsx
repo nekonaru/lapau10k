@@ -54,7 +54,7 @@ export function CartView() {
                 <div>
                   <Link
                     href={`/produk/${item.slug}`}
-                    className="font-display text-base font-semibold hover:text-orange"
+                    className="font-display text-base font-semibold hover:text-orange-deep"
                   >
                     {item.nama}
                   </Link>
@@ -75,7 +75,7 @@ export function CartView() {
                   <button
                     type="button"
                     aria-label="Kurangi"
-                    className="px-3 py-1 font-bold text-brown/70"
+                    className="grid h-10 w-10 place-items-center font-bold text-brown/70 transition-colors hover:text-orange-deep"
                     onClick={() => setQty(item.id, item.qty - 1)}
                   >
                     -
@@ -86,7 +86,7 @@ export function CartView() {
                   <button
                     type="button"
                     aria-label="Tambah"
-                    className="px-3 py-1 font-bold text-brown/70"
+                    className="grid h-10 w-10 place-items-center font-bold text-brown/70 transition-colors hover:text-orange-deep"
                     onClick={() => setQty(item.id, item.qty + 1)}
                   >
                     +

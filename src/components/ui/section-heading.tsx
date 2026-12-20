@@ -15,7 +15,7 @@ export function SectionHeading({
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-2xl">
         {eyebrow ? (
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-deep">
             {eyebrow}
           </p>
         ) : null}

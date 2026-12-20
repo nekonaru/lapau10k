@@ -16,7 +16,7 @@ export default async function CekPesananPage({
 
   return (
     <div className="mx-auto max-w-xl px-4 py-14">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange">
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-deep">
         Lacak
       </p>
       <h1 className="mt-1 font-display text-3xl font-bold">Cek status pesanan</h1>

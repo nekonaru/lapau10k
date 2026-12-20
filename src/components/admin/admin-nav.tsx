@@ -41,7 +41,7 @@ export function AdminNav({
             href={item.href}
             className={`block rounded-xl px-3 py-2 text-sm font-medium transition ${
               active
-                ? "bg-orange text-white"
+                ? "bg-orange-deep text-white"
                 : "text-brown/70 hover:bg-cream-deep hover:text-brown"
             }`}
           >

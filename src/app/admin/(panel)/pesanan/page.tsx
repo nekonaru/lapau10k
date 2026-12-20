@@ -63,7 +63,7 @@ export default async function AdminOrdersPage({
         <Button type="submit" variant="outline">
           Filter
         </Button>
-        <Link href="/admin/pesanan" className="self-center text-sm text-brown/50 hover:text-orange">
+        <Link href="/admin/pesanan" className="self-center text-sm text-brown/50 hover:text-orange-deep">
           Reset
         </Link>
       </form>
@@ -84,7 +84,7 @@ export default async function AdminOrdersPage({
             {orders.map((order) => (
               <tr key={order.id} className="hover:bg-cream/60">
                 <td className="px-4 py-2 font-semibold">
-                  <Link href={`/admin/pesanan/${order.id}`} className="hover:text-orange">
+                  <Link href={`/admin/pesanan/${order.id}`} className="hover:text-orange-deep">
                     {order.kode}
                   </Link>
                 </td>
