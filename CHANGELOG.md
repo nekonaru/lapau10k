@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.1.1
+
+Instant catalog filtering and a stricter review relation.
+
+### Improvements
+
+- **Instant catalog filter.** Search and category chips filter products in the browser without a reload.
+- **Review relation hardened.** A product with reviews can no longer be deleted, so a null product id always means a store review.
+
 ## v1.1.0
 
 Verified buyer reviews for every product and for the store, with ratings across the catalog.

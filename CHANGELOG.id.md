@@ -1,5 +1,14 @@
 # Catatan Perubahan
 
+## v1.1.1
+
+Filter katalog instan dan relasi ulasan yang lebih ketat.
+
+### Peningkatan
+
+- **Filter katalog instan.** Pencarian dan chip kategori menyaring produk di browser tanpa reload.
+- **Relasi ulasan diperketat.** Produk yang punya ulasan tidak bisa dihapus, jadi product id kosong selalu berarti ulasan toko.
+
 ## v1.1.0
 
 Ulasan pembeli terverifikasi untuk tiap produk dan toko, dengan rating di seluruh katalog.
