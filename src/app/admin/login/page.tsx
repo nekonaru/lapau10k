@@ -1,29 +1,16 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { login } from "@/app/admin/login/actions";
-import { Button } from "@/components/ui/button";
-import { Field, Input } from "@/components/ui/field";
+import { LoginForm } from "@/components/admin/login-form";
 import { getAdminUser } from "@/lib/auth";
 import { isSupabaseConfigured } from "@/lib/env";
 
 export const metadata = { title: "Masuk admin" };
 
-const errors: Record<string, string> = {
-  invalid: "Email atau password salah.",
-  empty: "Email dan password wajib diisi.",
-  config: "Supabase belum dikonfigurasi.",
-};
-
-export default async function AdminLoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ error?: string }>;
-}) {
+export default async function AdminLoginPage() {
   if (isSupabaseConfigured) {
     const admin = await getAdminUser();
     if (admin) redirect("/admin");
   }
-  const { error } = await searchParams;
 
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_0.95fr]">
@@ -82,39 +69,8 @@ export default async function AdminLoginPage({
             Pakai akun admin yang diberikan pemilik.
           </p>
 
-          {error ? (
-            <p
-              role="alert"
-              className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
-            >
-              {errors[error] ?? "Gagal masuk."}
-            </p>
-          ) : null}
-
           {isSupabaseConfigured ? (
-            <form action={login} className="mt-6 space-y-4">
-              <Field label="Email" htmlFor="email" required>
-                <Input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                />
-              </Field>
-              <Field label="Password" htmlFor="password" required>
-                <Input
-                  id="password"
-                  name="password"
-                  type="password"
-                  required
-                  autoComplete="current-password"
-                />
-              </Field>
-              <Button type="submit" className="w-full" size="lg">
-                Masuk
-              </Button>
-            </form>
+            <LoginForm />
           ) : (
             <div className="mt-6 rounded-2xl border border-orange/30 bg-orange/10 p-4 text-sm text-brown/80">
               <p className="font-semibold">Supabase belum dikonfigurasi</p>

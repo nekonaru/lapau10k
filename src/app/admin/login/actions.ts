@@ -4,18 +4,27 @@ import { redirect } from "next/navigation";
 import { logSecurityEvent } from "@/lib/security-log";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-export async function login(formData: FormData): Promise<void> {
+export interface LoginState {
+  error?: string;
+}
+
+export async function login(
+  _prev: LoginState,
+  formData: FormData,
+): Promise<LoginState> {
   const supabase = await createSupabaseServerClient();
-  if (!supabase) redirect("/admin/login?error=config");
+  if (!supabase) return { error: "Supabase belum dikonfigurasi di server." };
 
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
-  if (!email || !password) redirect("/admin/login?error=empty");
+  if (!email || !password) {
+    return { error: "Email dan password wajib diisi." };
+  }
 
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) {
     logSecurityEvent("admin_login_failed");
-    redirect("/admin/login?error=invalid");
+    return { error: "Email atau password salah." };
   }
   logSecurityEvent("admin_login_success");
   redirect("/admin");
