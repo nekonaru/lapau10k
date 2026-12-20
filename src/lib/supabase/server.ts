@@ -6,6 +6,7 @@ export async function createSupabaseServerClient() {
   if (!isSupabaseConfigured) return null;
   const cookieStore = await cookies();
   return createServerClient(supabaseUrl, supabaseAnonKey, {
+    auth: { flowType: "pkce" },
     cookies: {
       getAll() {
         return cookieStore.getAll();

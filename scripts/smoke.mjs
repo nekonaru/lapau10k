@@ -74,6 +74,8 @@ try {
     "/tentang",
     "/pesanan",
     "/admin/login",
+    "/admin/lupa-password",
+    "/admin/reset-password",
   ];
   for (const page of paths) {
     const response = await fetch(`${base}${page}`);

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { login, type LoginState } from "@/app/admin/login/actions";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,7 @@ export function LoginForm() {
           name="email"
           type="email"
           required
+          autoFocus
           autoComplete="email"
           placeholder="nama@email.com"
         />
@@ -69,6 +71,12 @@ export function LoginForm() {
       <Button type="submit" className="w-full" size="lg" disabled={pending}>
         {pending ? "Memeriksa..." : "Masuk"}
       </Button>
+
+      <p className="text-center text-xs text-brown/50">
+        <Link href="/admin/lupa-password" className="underline">
+          Lupa password?
+        </Link>
+      </p>
     </form>
   );
 }
