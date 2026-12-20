@@ -76,6 +76,9 @@ try {
     "/admin/login",
     "/admin/lupa-password",
     "/admin/reset-password",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/opengraph-image",
   ];
   for (const page of paths) {
     const response = await fetch(`${base}${page}`);

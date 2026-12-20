@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatRupiah, slugify, truncate } from "@/lib/format";
+import { formatDate, formatRupiah, safeHttpUrl, slugify, truncate } from "@/lib/format";
 
 describe("formatRupiah", () => {
   it("formats whole rupiah without decimals", () => {
@@ -25,5 +25,19 @@ describe("truncate", () => {
 describe("formatDate", () => {
   it("formats an ISO date in Indonesian", () => {
     expect(formatDate("2026-12-20T10:00:00+07:00")).toMatch(/2026/);
+  });
+});
+
+describe("safeHttpUrl", () => {
+  it("keeps http and https links", () => {
+    expect(safeHttpUrl("https://maps.app.goo.gl/abc")).toContain("https://maps.app.goo.gl/abc");
+    expect(safeHttpUrl("http://contoh.com")).toBe("http://contoh.com/");
+  });
+
+  it("rejects script and data URLs", () => {
+    expect(safeHttpUrl("javascript:alert(1)")).toBeNull();
+    expect(safeHttpUrl("data:text/html,<script>alert(1)</script>")).toBeNull();
+    expect(safeHttpUrl("")).toBeNull();
+    expect(safeHttpUrl(null)).toBeNull();
   });
 });

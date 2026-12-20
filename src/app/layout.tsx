@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { siteUrl } from "@/lib/env";
 import "./globals.css";
 
@@ -18,6 +18,10 @@ export const metadata: Metadata = {
     description:
       "Pesan makanan dan minuman titipan UMKM, serba Rp10.000, antar ke seluruh Kota Padang atau ambil di tempat.",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fbf4e6",
 };
 
 export default function RootLayout({
