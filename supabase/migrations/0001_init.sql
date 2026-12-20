@@ -236,12 +236,12 @@ set search_path = public
 as $$
 declare
   tgl date := (now() at time zone 'Asia/Jakarta')::date;
-  urut int;
+  v_urut int;
 begin
   insert into order_counters (tanggal, urut) values (tgl, 1)
   on conflict (tanggal) do update set urut = order_counters.urut + 1
-  returning urut into urut;
-  return 'ORD-' || to_char(tgl, 'YYYYMMDD') || '-' || lpad(urut::text, 3, '0');
+  returning order_counters.urut into v_urut;
+  return 'ORD-' || to_char(tgl, 'YYYYMMDD') || '-' || lpad(v_urut::text, 3, '0');
 end;
 $$;
 
@@ -337,7 +337,7 @@ begin
     if not found then
       raise exception 'Pilih zona pengiriman.';
     end if;
-    v_ongkir := case when v_subtotal >= v_gratis then 0 else v_zona.tarif end;
+    v_ongkir := case when v_porsi >= v_gratis then 0 else v_zona.tarif end;
   end if;
 
   select id into v_shift_id

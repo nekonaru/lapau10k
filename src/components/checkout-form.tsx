@@ -32,7 +32,7 @@ export function CheckoutForm({
   const porsi = items.reduce((sum, item) => sum + item.qty, 0);
   const zona = zones.find((entry) => entry.id === zonaId);
   const ongkir =
-    metode === "ambil" || subtotal >= gratisOngkirMin ? 0 : (zona?.tarif ?? 0);
+    metode === "ambil" || porsi >= gratisOngkirMin ? 0 : (zona?.tarif ?? 0);
 
   if (!ready) return <p className="text-sm text-brown/60">Memuat...</p>;
 

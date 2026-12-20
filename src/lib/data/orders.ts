@@ -89,7 +89,7 @@ async function createDemoOrder(input: OrderInput): Promise<CreateOrderResult> {
     const zone = demoZones.find((entry) => entry.id === input.zona_id);
     if (!zone) return { ok: false, error: "Pilih zona pengiriman." };
     const freeMin = Number(demoSettings.gratis_ongkir_min) || 0;
-    ongkir = subtotal >= freeMin ? 0 : zone.tarif;
+    ongkir = porsi >= freeMin ? 0 : zone.tarif;
   }
 
   const kodeUnik = Math.floor(Math.random() * 900) + 100;
