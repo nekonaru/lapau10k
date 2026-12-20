@@ -1,5 +1,19 @@
 # Catatan Perubahan
 
+## v1.1.0
+
+Ulasan pembeli terverifikasi untuk tiap produk dan toko, dengan rating di seluruh katalog.
+
+### Fitur baru
+
+- **Ulasan terverifikasi.** Pesanan yang sudah dibayar bisa mengulas tiap produk sekali dan toko sekali, memakai kode pesanan dan token.
+- **Tampilan rating.** Rata-rata bintang muncul di kartu produk, halaman detail, halaman ulasan lengkap, beranda, dan halaman tentang.
+- **Moderasi admin.** Admin bisa menyembunyikan, menampilkan, atau menghapus ulasan, dan melihat rating per produk.
+
+### Peningkatan
+
+- **Data publik lebih aman.** Pembacaan ulasan lewat view aman tanpa ID pesanan.
+
 ## v1.0.0
 
 Rilis pertama: katalog, pemesanan, validasi mitra, dan panel admin lengkap untuk Lapau 10.000.

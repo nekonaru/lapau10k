@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatRupiah, safeHttpUrl, slugify, truncate } from "@/lib/format";
+import { formatDate, formatRating, formatRupiah, safeHttpUrl, slugify, truncate } from "@/lib/format";
 
 describe("formatRupiah", () => {
   it("formats whole rupiah without decimals", () => {
@@ -39,5 +39,12 @@ describe("safeHttpUrl", () => {
     expect(safeHttpUrl("data:text/html,<script>alert(1)</script>")).toBeNull();
     expect(safeHttpUrl("")).toBeNull();
     expect(safeHttpUrl(null)).toBeNull();
+  });
+});
+
+describe("formatRating", () => {
+  it("uses an Indonesian decimal comma", () => {
+    expect(formatRating(4.75)).toBe("4,8");
+    expect(formatRating(5)).toBe("5,0");
   });
 });

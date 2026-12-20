@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.1.0
+
+Verified buyer reviews for every product and for the store, with ratings across the catalog.
+
+### New features
+
+- **Verified reviews.** A paid order can review each product once and the store once, using its order code and token.
+- **Rating display.** Average stars appear on product cards, detail pages, a full reviews page, the home page and the about page.
+- **Admin moderation.** Admins can hide, show or delete reviews, and see ratings per product.
+
+### Improvements
+
+- **Safer public data.** Review reads go through a safe view without order IDs.
+
 ## v1.0.0
 
 First release: a complete catalog, ordering, partner validation and admin panel for Lapau 10.000.

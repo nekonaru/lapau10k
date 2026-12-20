@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReviewForm } from "@/components/review-form";
 import { OrderBadge, PaymentBadge } from "@/components/order-status-badge";
 import { ButtonLink } from "@/components/ui/button";
 import { formatDateTime, formatRupiah, safeHttpUrl } from "@/lib/format";
@@ -20,7 +21,15 @@ export function OrderStatusView({
   view: OrderStatusViewData;
   token: string;
 }) {
-  const { order, items, shift_wa } = view;
+  const { order, items, ulasan = [], shift_wa } = view;
+  const reviewedProductIds = new Set(
+    ulasan
+      .map((entry) => entry.product_id)
+      .filter((entry): entry is string => Boolean(entry)),
+  );
+  const storeReviewed = ulasan.some((entry) => entry.product_id === null);
+  const canReview =
+    order.status_pembayaran === "dibayar" && order.status_pesanan !== "batal";
   const currentIndex = steps.findIndex((step) => step.key === order.status_pesanan);
   const statusUrl = `${siteUrl}/pesanan/${order.kode}?token=${token}`;
   const wa = waLink(
@@ -113,6 +122,64 @@ export function OrderStatusView({
             </div>
           </dl>
         </section>
+
+        {canReview ? (
+          <section className="rounded-3xl border border-brown/10 bg-white p-5">
+            <h2 className="font-display text-lg font-semibold">Beri ulasan</h2>
+            <p className="mt-1 text-xs text-brown/60">
+              Ulasan langsung tampil di halaman produk dan toko.
+            </p>
+            <div className="mt-3 space-y-2">
+              {items
+                .filter(
+                  (item) =>
+                    item.product_id && !reviewedProductIds.has(item.product_id),
+                )
+                .map((item) => (
+                  <details
+                    key={item.id}
+                    className="rounded-2xl border border-brown/10 px-3 py-2"
+                  >
+                    <summary className="text-sm font-semibold">
+                      {item.nama_snapshot}
+                    </summary>
+                    <div className="pt-3">
+                      <ReviewForm
+                        kode={order.kode}
+                        token={token}
+                        productId={item.product_id}
+                        targetLabel={item.nama_snapshot}
+                      />
+                    </div>
+                  </details>
+                ))}
+              {!storeReviewed ? (
+                <details className="rounded-2xl border border-brown/10 px-3 py-2">
+                  <summary className="text-sm font-semibold">
+                    Nilai Lapau 10.000
+                  </summary>
+                  <div className="pt-3">
+                    <ReviewForm
+                      kode={order.kode}
+                      token={token}
+                      productId={null}
+                      targetLabel="Lapau 10.000"
+                    />
+                  </div>
+                </details>
+              ) : null}
+              {storeReviewed &&
+              items.every(
+                (item) =>
+                  !item.product_id || reviewedProductIds.has(item.product_id),
+              ) ? (
+                <p className="text-sm text-brown/50">
+                  Semua sudah diulas. Terima kasih.
+                </p>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
 
         <section className="rounded-3xl border border-brown/10 bg-white p-5 text-sm">
           <h2 className="font-display text-lg font-semibold">Pengantaran</h2>

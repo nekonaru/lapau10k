@@ -3,9 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/add-to-cart";
 import { ProductCard } from "@/components/product-card";
+import { ReviewList } from "@/components/review-list";
+import { StarRating } from "@/components/star-rating";
 import { Badge } from "@/components/ui/badge";
 import { formatRupiah } from "@/lib/format";
 import { getProductBySlug, getProducts } from "@/lib/data/catalog";
+import { getProductReviews } from "@/lib/data/reviews";
 import { isProductAvailable } from "@/lib/types";
 
 export const revalidate = 60;
@@ -36,9 +39,12 @@ export default async function ProductPage({
   if (!product) notFound();
 
   const available = isProductAvailable(product);
-  const related = (await getProducts({ kategori: product.categories?.slug }))
-    .filter((entry) => entry.id !== product.id)
-    .slice(0, 4);
+  const [related, reviews] = await Promise.all([
+    getProducts({ kategori: product.categories?.slug }).then((entries) =>
+      entries.filter((entry) => entry.id !== product.id).slice(0, 4),
+    ),
+    getProductReviews(product.id, 5),
+  ]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -95,6 +101,14 @@ export default async function ProductPage({
             </p>
             <span className="text-sm text-brown/50">per porsi</span>
           </div>
+          {product.rating_jumlah ? (
+            <div className="mt-2 flex items-center gap-2">
+              <StarRating value={product.rating_rata ?? 0} showValue />
+              <span className="text-xs text-brown/50">
+                {product.rating_jumlah} ulasan
+              </span>
+            </div>
+          ) : null}
 
           {product.deskripsi ? (
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-brown/75">
@@ -128,6 +142,33 @@ export default async function ProductPage({
           </dl>
         </div>
       </div>
+
+      <section className="mt-12 rounded-3xl border border-brown/10 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-display text-xl font-bold">Ulasan pembeli</h2>
+            {product.rating_jumlah ? (
+              <div className="mt-1 flex items-center gap-2">
+                <StarRating value={product.rating_rata ?? 0} showValue />
+                <span className="text-xs text-brown/50">
+                  dari {product.rating_jumlah} ulasan
+                </span>
+              </div>
+            ) : null}
+          </div>
+          {product.rating_jumlah ? (
+            <Link
+              href={`/produk/${product.slug}/ulasan`}
+              className="text-sm font-semibold text-orange-deep hover:underline"
+            >
+              Semua ulasan
+            </Link>
+          ) : null}
+        </div>
+        <div className="mt-3">
+          <ReviewList reviews={reviews} />
+        </div>
+      </section>
 
       {related.length > 0 ? (
         <section className="mt-14">

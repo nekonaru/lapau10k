@@ -9,6 +9,7 @@ const items = [
   { href: "/admin/produk", label: "Produk" },
   { href: "/admin/kategori", label: "Kategori" },
   { href: "/admin/pengajuan", label: "Pengajuan mitra" },
+  { href: "/admin/ulasan", label: "Ulasan" },
   { href: "/admin/mitra", label: "Mitra" },
   { href: "/admin/rekap", label: "Rekap pembayaran" },
   { href: "/admin/menu-harian", label: "Menu harian" },

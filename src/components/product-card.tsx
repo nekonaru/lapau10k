@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { formatRupiah } from "@/lib/format";
+import { formatRating, formatRupiah } from "@/lib/format";
 import { isProductAvailable, type Product } from "@/lib/types";
 
 export function ProductCard({
@@ -38,6 +38,11 @@ export function ProductCard({
             {available ? "Tersedia" : "Habis"}
           </Badge>
         </div>
+        {product.rating_jumlah ? (
+          <div className="absolute right-3 top-3 rounded-full bg-white/95 px-2 py-0.5 text-xs font-bold text-brown shadow-sm">
+            ★ {formatRating(product.rating_rata ?? 0)}
+          </div>
+        ) : null}
       </div>
       <div className="flex flex-1 flex-col gap-1 p-4">
         <p className="text-xs font-medium uppercase tracking-wide text-brown/50">

@@ -3,6 +3,7 @@ import type {
   Category,
   Partner,
   Product,
+  Review,
   SettingsMap,
   ShippingZone,
 } from "@/lib/types";
@@ -75,6 +76,49 @@ export const demoZones: ShippingZone[] = [
 export const demoShifts: AdminShift[] = [
   { id: "shift-pagi", nama_shift: "Pagi", no_wa: "", jam_mulai: "08:00", jam_selesai: "15:00", aktif: true },
   { id: "shift-sore", nama_shift: "Sore", no_wa: "", jam_mulai: "15:00", jam_selesai: "21:00", aktif: true },
+];
+
+export const demoReviews: Review[] = [
+  {
+    id: "rev-1",
+    product_id: "prod-ayam-pop",
+    rating: 5,
+    komentar: "Ayamnya gurih, sambalnya pas. Harga seragam memang enak.",
+    nama_tampil: "Sari",
+    created_at: now,
+  },
+  {
+    id: "rev-2",
+    product_id: "prod-mie-ayam",
+    rating: 4,
+    komentar: "Mie ayamnya mantap, porsi pas untuk satu orang.",
+    nama_tampil: "Budi",
+    created_at: now,
+  },
+  {
+    id: "rev-3",
+    product_id: "prod-es-teh",
+    rating: 5,
+    komentar: "Es teh segar, manisnya pas.",
+    nama_tampil: "Nia",
+    created_at: now,
+  },
+  {
+    id: "rev-4",
+    product_id: null,
+    rating: 5,
+    komentar: "Pelayanan cepat, semua serba sepuluh ribu.",
+    nama_tampil: "Rahmat",
+    created_at: now,
+  },
+  {
+    id: "rev-5",
+    product_id: null,
+    rating: 4,
+    komentar: "Pesanan antar rapi, kurir cepat.",
+    nama_tampil: "Dewi",
+    created_at: now,
+  },
 ];
 
 export const demoSettings: SettingsMap = {

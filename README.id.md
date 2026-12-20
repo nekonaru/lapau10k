@@ -80,6 +80,15 @@
 | **Antrean review admin** | Terima membuat mitra dan draf produk, tolak menyimpan alasan |
 | **Cek yang sama untuk admin** | Menambah produk di panel admin menjalankan pemeriksaan duplikat yang sama |
 
+### Ulasan
+
+| Fitur | Deskripsi |
+|-------|-----------|
+| **Ulasan pembeli terverifikasi** | Pesanan yang sudah dibayar bisa mengulas tiap produk sekali dan toko sekali, memakai kode pesanan dan token |
+| **Rating produk** | Rata-rata bintang di kartu produk, halaman detail, dan halaman ulasan khusus |
+| **Rating toko** | Tampil di beranda dan halaman tentang hanya bila ada ulasan nyata |
+| **Moderasi admin** | Sembunyikan, tampilkan, atau hapus ulasan, plus rating per produk |
+
 ### Panel admin
 
 | Fitur | Deskripsi |

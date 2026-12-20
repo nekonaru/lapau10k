@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/field";
 import { requireAdminContext } from "@/lib/auth";
-import { formatRupiah } from "@/lib/format";
+import { formatRating, formatRupiah } from "@/lib/format";
 import { isProductAvailable, type Product } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -20,15 +20,23 @@ export default async function AdminProductsPage({
   const { q, kategori, status } = await searchParams;
   const { supabase } = await requireAdminContext();
 
-  const [{ data: categoriesData }, { data: productsData }] = await Promise.all([
-    supabase.from("categories").select("id, nama, slug, urutan").order("urutan"),
-    supabase
-      .from("products")
-      .select("*, categories(id, nama, slug), partners(id, nama)")
-      .order("created_at", { ascending: false }),
-  ]);
+  const [{ data: categoriesData }, { data: productsData }, { data: ratingsData }] =
+    await Promise.all([
+      supabase.from("categories").select("id, nama, slug, urutan").order("urutan"),
+      supabase
+        .from("products")
+        .select("*, categories(id, nama, slug), partners(id, nama)")
+        .order("created_at", { ascending: false }),
+      supabase.from("product_ratings").select("product_id, rata_rata, jumlah"),
+    ]);
   const categories = categoriesData ?? [];
   const allProducts = (productsData ?? []) as Product[];
+  const ratingMap = new Map(
+    (ratingsData ?? []).map((row) => [
+      row.product_id as string,
+      { rata: Number(row.rata_rata), jumlah: Number(row.jumlah) },
+    ]),
+  );
 
   const products = allProducts.filter((product) => {
     if (q && !product.nama.toLowerCase().includes(q.toLowerCase())) return false;
@@ -80,6 +88,7 @@ export default async function AdminProductsPage({
               <th className="px-4 py-2">Mitra</th>
               <th className="px-4 py-2">Harga mitra</th>
               <th className="px-4 py-2">Stok</th>
+              <th className="px-4 py-2">Rating</th>
               <th className="px-4 py-2">Status</th>
               <th className="px-4 py-2">Aksi</th>
             </tr>
@@ -105,6 +114,11 @@ export default async function AdminProductsPage({
                 <td className="px-4 py-2">{formatRupiah(Number(product.harga_mitra))}</td>
                 <td className="px-4 py-2">
                   {product.stok_harian}/{product.stok_default}
+                </td>
+                <td className="px-4 py-2 text-xs">
+                  {ratingMap.has(product.id)
+                    ? `★ ${formatRating(ratingMap.get(product.id)!.rata)} (${ratingMap.get(product.id)!.jumlah})`
+                    : "-"}
                 </td>
                 <td className="px-4 py-2">
                   <div className="flex flex-wrap gap-1">
@@ -133,7 +147,7 @@ export default async function AdminProductsPage({
             ))}
             {products.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-brown/50">
+                <td colSpan={8} className="px-4 py-8 text-center text-brown/50">
                   Tidak ada produk.
                 </td>
               </tr>

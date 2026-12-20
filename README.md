@@ -80,6 +80,15 @@
 | **Admin review queue** | Accept creates the partner and a draft product, reject keeps a reason |
 | **Same check for admins** | Adding a product in the admin panel runs the same duplicate check |
 
+### Reviews
+
+| Feature | Description |
+|---------|-------------|
+| **Verified buyer reviews** | A paid order can review each product once and the store once, using its order code and token |
+| **Product ratings** | Average stars on product cards, detail pages and a dedicated reviews page |
+| **Store rating** | Shown on the home page and the about page only when real reviews exist |
+| **Admin moderation** | Hide, show or delete reviews, and see ratings per product |
+
 ### Admin panel
 
 | Feature | Description |

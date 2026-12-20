@@ -1,4 +1,5 @@
 import { demoCategories, demoProducts } from "@/lib/demo/data";
+import { getProductRatings } from "@/lib/data/reviews";
 import { createSupabasePublicClient } from "@/lib/supabase/public";
 import type { CatalogEntry } from "@/lib/similarity";
 import type { Category, Product, ProductStatus } from "@/lib/types";
@@ -89,7 +90,12 @@ export async function getProducts(options?: {
         entry.jenis_produk.toLowerCase().includes(q),
     );
   }
-  return products;
+  const ratings = await getProductRatings();
+  return products.map((entry) => ({
+    ...entry,
+    rating_rata: ratings.get(entry.id)?.rata_rata ?? null,
+    rating_jumlah: ratings.get(entry.id)?.jumlah ?? 0,
+  }));
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {

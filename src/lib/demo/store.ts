@@ -1,8 +1,9 @@
-import type { Order, OrderItem, OrderStatusView, PartnerSubmission } from "@/lib/types";
+import type { Order, OrderItem, OrderStatusView, PartnerSubmission, Review } from "@/lib/types";
 
 interface DemoState {
   orders: Map<string, OrderStatusView>;
   submissions: PartnerSubmission[];
+  reviews: Review[];
   counter: number;
 }
 
@@ -14,6 +15,7 @@ function state(): DemoState {
     globalForDemo.__lapauDemo = {
       orders: new Map(),
       submissions: [],
+      reviews: [],
       counter: 0,
     };
   }
@@ -46,4 +48,12 @@ export function addDemoSubmission(submission: PartnerSubmission): void {
 
 export function listDemoSubmissions(): PartnerSubmission[] {
   return state().submissions;
+}
+
+export function saveDemoReview(review: Review): void {
+  state().reviews.unshift(review);
+}
+
+export function listDemoReviews(): Review[] {
+  return state().reviews;
 }

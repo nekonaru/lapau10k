@@ -27,6 +27,10 @@ export function formatDate(value: string | Date): string {
   return dateOnly.format(new Date(value));
 }
 
+export function formatRating(value: number): string {
+  return value.toFixed(1).replace(".", ",");
+}
+
 export function slugify(input: string): string {
   return input
     .toLowerCase()

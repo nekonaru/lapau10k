@@ -38,6 +38,8 @@ export interface Product {
   foto_url: string | null;
   status: ProductStatus;
   created_at: string;
+  rating_rata?: number | null;
+  rating_jumlah?: number;
   categories?: Pick<Category, "id" | "nama" | "slug"> | null;
   partners?: Pick<Partner, "id" | "nama"> | null;
 }
@@ -105,7 +107,22 @@ export interface Order {
 export interface OrderStatusView {
   order: Order;
   items: OrderItem[];
+  ulasan?: Array<{ product_id: string | null; rating: number }>;
   shift_wa: string | null;
+}
+
+export interface Review {
+  id: string;
+  product_id: string | null;
+  rating: number;
+  komentar: string | null;
+  nama_tampil: string;
+  created_at: string;
+}
+
+export interface RatingSummary {
+  rata_rata: number;
+  jumlah: number;
 }
 
 export interface SubmissionValidation {

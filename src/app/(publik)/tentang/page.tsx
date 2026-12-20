@@ -1,4 +1,8 @@
+import { ReviewList } from "@/components/review-list";
+import { StarRating } from "@/components/star-rating";
+import { getStoreRating, getStoreReviews } from "@/lib/data/reviews";
 import { getSettings } from "@/lib/data/settings";
+import { formatRating } from "@/lib/format";
 import { waLink } from "@/lib/whatsapp";
 
 export const revalidate = 300;
@@ -6,7 +10,11 @@ export const revalidate = 300;
 export const metadata = { title: "Tentang" };
 
 export default async function TentangPage() {
-  const settings = await getSettings();
+  const [settings, storeRating, storeReviews] = await Promise.all([
+    getSettings(),
+    getStoreRating(),
+    getStoreReviews(5),
+  ]);
   const contact = waLink(
     settings.no_wa_utama,
     "Halo Lapau 10.000, saya mau bertanya.",
@@ -62,6 +70,28 @@ export default async function TentangPage() {
           </p>
         </section>
       </div>
+
+      {storeRating.jumlah > 0 ? (
+        <section className="mt-8 rounded-3xl border border-brown/10 bg-white p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-lg font-semibold">Ulasan pembeli</h2>
+            <div className="flex items-center gap-2">
+              <span className="font-display text-2xl font-bold">
+                {formatRating(storeRating.rata_rata)}
+              </span>
+              <div>
+                <StarRating value={storeRating.rata_rata} />
+                <p className="text-xs text-brown/50">
+                  {storeRating.jumlah} ulasan
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="mt-3">
+            <ReviewList reviews={storeReviews} />
+          </div>
+        </section>
+      ) : null}
 
       <section className="mt-8 rounded-3xl bg-brown p-6 text-cream">
         <h2 className="font-display text-xl font-bold">Kontak</h2>
