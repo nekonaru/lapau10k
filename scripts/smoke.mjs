@@ -68,7 +68,6 @@ try {
     "/",
     "/katalog",
     "/katalog?kategori=minuman",
-    "/produk/ayam-pop-nasi",
     "/keranjang",
     "/checkout",
     "/jadi-mitra",
@@ -80,6 +79,18 @@ try {
     const response = await fetch(`${base}${page}`);
     if (!response.ok) throw new Error(`${page} mengembalikan ${response.status}`);
     console.log(`ok ${page} (${response.status})`);
+  }
+
+  const katalog = await (await fetch(`${base}/katalog`)).text();
+  const productLink = katalog.match(/href="\/produk\/([a-z0-9-]+)"/);
+  if (productLink) {
+    const response = await fetch(`${base}/produk/${productLink[1]}`);
+    if (!response.ok) {
+      throw new Error(`/produk/${productLink[1]} mengembalikan ${response.status}`);
+    }
+    console.log(`ok /produk/${productLink[1]} (${response.status})`);
+  } else {
+    console.log("skip detail produk (katalog kosong)");
   }
 
   const sensitive = ["/.env", "/.env.local", "/.git/config", "/backup.zip", "/db.sql"];
