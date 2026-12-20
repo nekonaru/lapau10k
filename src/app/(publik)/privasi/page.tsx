@@ -1,7 +1,7 @@
 import { getSettings } from "@/lib/data/settings";
 import { waLink } from "@/lib/whatsapp";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata = { title: "Kebijakan privasi" };
 

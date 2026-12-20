@@ -1,16 +1,26 @@
 import { logout } from "@/app/admin/actions";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { Button } from "@/components/ui/button";
-import { requireAdmin } from "@/lib/auth";
-import { getAdminShifts } from "@/lib/data/settings";
+import { requireAdminContext } from "@/lib/auth";
+
+interface ShiftRow {
+  id: string;
+  nama_shift: string;
+  jam_mulai: string;
+  jam_selesai: string;
+}
 
 export default async function AdminPanelLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const admin = await requireAdmin();
-  const shifts = await getAdminShifts();
+  const { admin, supabase } = await requireAdminContext();
+  const { data } = await supabase
+    .from("admin_shifts")
+    .select("id, nama_shift, jam_mulai, jam_selesai")
+    .order("jam_mulai");
+  const shifts = (data ?? []) as ShiftRow[];
   const shift = shifts.find((entry) => entry.id === admin.shiftId);
 
   return (

@@ -1,7 +1,7 @@
 import { CheckoutForm } from "@/components/checkout-form";
 import { getSettings, getZones } from "@/lib/data/settings";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata = { title: "Checkout" };
 

@@ -5,8 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
 import { getCategories, getProducts } from "@/lib/data/catalog";
 
-export const dynamic = "force-dynamic";
-
 export const metadata = { title: "Katalog menu" };
 
 export default async function KatalogPage({

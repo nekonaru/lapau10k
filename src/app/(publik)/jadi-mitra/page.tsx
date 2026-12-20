@@ -2,7 +2,7 @@ import { PartnerForm } from "@/components/partner-form";
 import { DemoNotice } from "@/components/demo-notice";
 import { getCategories } from "@/lib/data/catalog";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata = { title: "Jadi mitra titipan" };
 

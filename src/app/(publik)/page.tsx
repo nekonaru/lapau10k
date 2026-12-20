@@ -7,7 +7,7 @@ import { getCategories, getProducts } from "@/lib/data/catalog";
 import { getZones } from "@/lib/data/settings";
 import { isProductAvailable } from "@/lib/types";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const steps = [
   {

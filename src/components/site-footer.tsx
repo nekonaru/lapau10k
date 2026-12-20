@@ -81,7 +81,7 @@ export async function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-cream/15 px-4 py-4 text-center text-xs text-cream/60">
+      <div className="border-t border-cream/15 px-4 pt-4 pb-20 text-center text-xs text-cream/60 md:pb-4">
         <p>
           {new Date().getFullYear()} {settings.nama_toko || "Lapau 10.000"}.
           Nama, nomor HP, dan alamat hanya dipakai untuk memproses pesanan dan

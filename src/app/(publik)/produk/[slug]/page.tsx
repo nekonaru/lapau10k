@@ -8,7 +8,7 @@ import { formatRupiah } from "@/lib/format";
 import { getProductBySlug, getProducts } from "@/lib/data/catalog";
 import { isProductAvailable } from "@/lib/types";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({
   params,

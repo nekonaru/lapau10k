@@ -1,9 +1,9 @@
 import { demoShifts, demoSettings, demoZones } from "@/lib/demo/data";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabasePublicClient } from "@/lib/supabase/public";
 import type { AdminShift, SettingsMap, ShippingZone } from "@/lib/types";
 
 export async function getSettings(): Promise<SettingsMap> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   if (!supabase) return demoSettings;
   const { data } = await supabase.from("settings").select("key, value");
   const map: SettingsMap = {};
@@ -22,7 +22,7 @@ export function getSetting(
 }
 
 export async function getZones(): Promise<ShippingZone[]> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   if (!supabase) return demoZones;
   const { data } = await supabase
     .from("shipping_zones")
@@ -32,7 +32,7 @@ export async function getZones(): Promise<ShippingZone[]> {
 }
 
 export async function getAdminShifts(): Promise<AdminShift[]> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   if (!supabase) return demoShifts;
   const { data } = await supabase
     .from("admin_shifts")

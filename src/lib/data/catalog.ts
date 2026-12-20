@@ -1,5 +1,5 @@
 import { demoCategories, demoProducts } from "@/lib/demo/data";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabasePublicClient } from "@/lib/supabase/public";
 import type { CatalogEntry } from "@/lib/similarity";
 import type { Category, Product, ProductStatus } from "@/lib/types";
 
@@ -52,7 +52,7 @@ function mapCatalogRow(row: CatalogRow): Product {
 }
 
 export async function getCategories(): Promise<Category[]> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   if (!supabase) return demoCategories;
   const { data } = await supabase
     .from("categories")
@@ -65,7 +65,7 @@ export async function getProducts(options?: {
   kategori?: string;
   q?: string;
 }): Promise<Product[]> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabasePublicClient();
   let products: Product[];
   if (!supabase) {
     products = demoProducts;

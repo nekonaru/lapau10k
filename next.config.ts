@@ -21,10 +21,12 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
-  // Product photos come from many hosts (Supabase Storage, external URLs),
-  // so they are served as-is instead of going through the image optimizer.
-  images: { unoptimized: true },
   poweredByHeader: false,
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "*.supabase.co" },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
