@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.1.5
+
+A standard auth confirmation route for email links.
+
+### New features
+
+- **Auth confirmation route.** `/auth/confirm` verifies Supabase email token links (confirmation, magic link, recovery) and starts the session safely.
+
 ## v1.1.4
 
 Clearer hints for where and when reviews appear.

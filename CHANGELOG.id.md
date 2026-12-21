@@ -1,5 +1,13 @@
 # Catatan Perubahan
 
+## v1.1.5
+
+Route konfirmasi auth standar untuk link email.
+
+### Fitur baru
+
+- **Route konfirmasi auth.** `/auth/confirm` memverifikasi link token email Supabase (konfirmasi, magic link, reset) dan memulai sesi dengan aman.
+
 ## v1.1.4
 
 Petunjuk lebih jelas soal di mana dan kapan ulasan muncul.
