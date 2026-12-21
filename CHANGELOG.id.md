@@ -1,5 +1,13 @@
 # Catatan Perubahan
 
+## v1.1.4
+
+Petunjuk lebih jelas soal di mana dan kapan ulasan muncul.
+
+### Peningkatan
+
+- **Petunjuk ulasan.** Halaman sukses, halaman status pesanan, dan daftar ulasan admin kini menjelaskan bahwa ulasan terbuka setelah pembayaran, di halaman status pesanan.
+
 ## v1.1.3
 
 Polesan panel admin dan runbook deploy lengkap.

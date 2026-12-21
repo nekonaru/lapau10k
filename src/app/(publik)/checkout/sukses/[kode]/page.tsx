@@ -217,6 +217,10 @@ export default async function CheckoutSuccessPage({
             >
               Buka status pesanan
             </Link>
+            <p className="mt-3 border-t border-brown/10 pt-3 text-xs text-brown/60">
+              Setelah pembayaran dikonfirmasi admin, kamu bisa memberi ulasan
+              produk dan toko di halaman yang sama.
+            </p>
           </div>
 
           <ButtonLink href="/katalog" variant="outline" size="sm" className="w-full">

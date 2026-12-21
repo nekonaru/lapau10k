@@ -49,8 +49,8 @@ export default async function AdminReviewsPage({
       <div>
         <h1 className="font-display text-2xl font-bold">Ulasan</h1>
         <p className="text-sm text-brown/60">
-          Ulasan pembeli untuk produk dan toko. Sembunyikan bila isinya tidak
-          pantas.
+          Ulasan pembeli untuk produk dan toko. Pembeli menulisnya dari halaman
+          status pesanan setelah lunas. Sembunyikan bila isinya tidak pantas.
         </p>
       </div>
 

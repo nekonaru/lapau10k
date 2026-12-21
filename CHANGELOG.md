@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.1.4
+
+Clearer hints for where and when reviews appear.
+
+### Improvements
+
+- **Review hints.** The success page, the order status page and the admin review list now explain that reviews open after payment, on the order status page.
+
 ## v1.1.3
 
 Admin panel polish and a full deployment runbook.

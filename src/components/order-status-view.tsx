@@ -63,6 +63,12 @@ export function OrderStatusView({
                 : ""}
           </p>
 
+          {order.status_pembayaran === "menunggu" ? (
+            <p className="mt-3 rounded-xl bg-cream px-3 py-2 text-xs text-brown/60">
+              Form ulasan terbuka setelah admin mengonfirmasi pembayaran.
+            </p>
+          ) : null}
+
           {order.status_pesanan === "batal" ? (
             <p className="mt-4 rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700">
               Pesanan ini dibatalkan. Hubungi admin kalau kamu sudah transfer.
