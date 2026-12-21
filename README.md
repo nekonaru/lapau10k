@@ -95,6 +95,7 @@
 |---------|-------------|
 | **Orders** | Filters, order detail, mark paid, status changes, cancel with stock return |
 | **GoSend helpers** | Copy the delivery data and open a WhatsApp reply to the buyer |
+| **CSV export** | Download the filtered order list as a CSV file for bookkeeping |
 | **Payment proof** | Upload a transfer proof per order, stored privately |
 | **Products and categories** | Create, edit, archive, upload photos, set canonical product types |
 | **Daily menu** | Quick availability toggles, today's stock, copy the menu text for sharing |

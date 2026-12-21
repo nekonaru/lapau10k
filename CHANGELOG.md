@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.1.2
+
+CSV order export and hardened photo uploads.
+
+### New features
+
+- **CSV order export.** Admins download the filtered order list as a CSV ready for Excel or Google Sheets.
+
+### Improvements
+
+- **Photo processing.** Every upload is re-encoded to WebP, capped at 1600 px, and stripped of EXIF and GPS data before storage.
+
 ## v1.1.1
 
 Instant catalog filtering and a stricter review relation.

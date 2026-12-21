@@ -1,5 +1,17 @@
 # Catatan Perubahan
 
+## v1.1.2
+
+Ekspor pesanan CSV dan unggahan foto yang lebih aman.
+
+### Fitur baru
+
+- **Ekspor pesanan CSV.** Admin mengunduh daftar pesanan yang sedang difilter sebagai CSV siap untuk Excel atau Google Sheets.
+
+### Peningkatan
+
+- **Pemrosesan foto.** Setiap unggahan dikodekan ulang ke WebP, dibatasi 1600 px, dan dibersihkan dari EXIF serta data GPS sebelum disimpan.
+
 ## v1.1.1
 
 Filter katalog instan dan relasi ulasan yang lebih ketat.

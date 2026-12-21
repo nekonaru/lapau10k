@@ -1,26 +1,38 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import sharp from "sharp";
 
 const MAX_SIZE = 5 * 1024 * 1024;
-const EXTENSIONS: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-};
+const ALLOWED = ["image/jpeg", "image/png", "image/webp"];
+const MAX_DIMENSION = 1600;
+const MAX_INPUT_PIXELS = 40_000_000;
 
-async function hasValidSignature(file: File): Promise<boolean> {
-  const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
-  if (file.type === "image/jpeg") {
-    return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+export async function processImageUpload(
+  file: File,
+): Promise<{ buffer: Buffer; contentType: string; extension: string } | { error: string }> {
+  if (!ALLOWED.includes(file.type)) {
+    return { error: "Foto harus JPG, PNG, atau WebP." };
   }
-  if (file.type === "image/png") {
-    return bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+  if (file.size > MAX_SIZE) {
+    return { error: "Ukuran foto maksimal 5 MB." };
   }
-  if (file.type === "image/webp") {
-    const riff = String.fromCharCode(...bytes.slice(0, 4)) === "RIFF";
-    const webp = String.fromCharCode(...bytes.slice(8, 12)) === "WEBP";
-    return riff && webp;
+  const input = Buffer.from(await file.arrayBuffer());
+  try {
+    // rotate() applies EXIF orientation before the metadata is stripped;
+    // the output has no EXIF, no GPS and a capped size.
+    const output = await sharp(input, { limitInputPixels: MAX_INPUT_PIXELS })
+      .rotate()
+      .resize({
+        width: MAX_DIMENSION,
+        height: MAX_DIMENSION,
+        fit: "inside",
+        withoutEnlargement: true,
+      })
+      .webp({ quality: 82 })
+      .toBuffer();
+    return { buffer: output, contentType: "image/webp", extension: "webp" };
+  } catch {
+    return { error: "File bukan gambar yang valid." };
   }
-  return false;
 }
 
 export async function uploadImage(
@@ -29,21 +41,16 @@ export async function uploadImage(
   file: File,
   prefix: string,
 ): Promise<{ path: string } | { error: string }> {
-  const extension = EXTENSIONS[file.type];
-  if (!extension) {
-    return { error: "Foto harus JPG, PNG, atau WebP." };
-  }
-  if (file.size > MAX_SIZE) {
-    return { error: "Ukuran foto maksimal 5 MB." };
-  }
-  if (!(await hasValidSignature(file))) {
-    return { error: "Isi file bukan gambar yang valid." };
-  }
-  const path = `${prefix}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
-  const { error } = await supabase.storage.from(bucket).upload(path, file, {
-    contentType: file.type,
-    upsert: false,
-  });
+  const processed = await processImageUpload(file);
+  if ("error" in processed) return { error: processed.error };
+
+  const path = `${prefix}/${Date.now()}-${crypto.randomUUID()}.${processed.extension}`;
+  const { error } = await supabase.storage
+    .from(bucket)
+    .upload(path, processed.buffer, {
+      contentType: processed.contentType,
+      upsert: false,
+    });
   if (error) return { error: error.message };
   return { path };
 }

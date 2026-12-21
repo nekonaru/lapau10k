@@ -66,6 +66,16 @@ export default async function AdminOrdersPage({
         <Link href="/admin/pesanan" className="self-center text-sm text-brown/50 hover:text-orange-deep">
           Reset
         </Link>
+        <a
+          href={`/admin/pesanan/export?${new URLSearchParams({
+            ...(bayar ? { bayar } : {}),
+            ...(proses ? { proses } : {}),
+            ...(q ? { q } : {}),
+          }).toString()}`}
+          className="ml-auto inline-flex min-h-10 items-center rounded-full bg-brown px-4 text-xs font-semibold text-cream hover:bg-brown-soft"
+        >
+          Ekspor CSV
+        </a>
       </form>
 
       <div className="overflow-x-auto rounded-2xl border border-brown/10 bg-white">

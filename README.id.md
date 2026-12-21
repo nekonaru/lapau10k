@@ -95,6 +95,7 @@
 |-------|-----------|
 | **Pesanan** | Filter, detail pesanan, tandai lunas, ubah status, batalkan dengan pengembalian stok |
 | **Bantuan GoSend** | Salin data pengiriman dan buka balasan WhatsApp ke pembeli |
+| **Ekspor CSV** | Unduh daftar pesanan yang sedang difilter sebagai CSV untuk pembukuan |
 | **Bukti transfer** | Unggah bukti transfer per pesanan, tersimpan privat |
 | **Produk dan kategori** | Tambah, ubah, arsipkan, unggah foto, tetapkan jenis produk baku |
 | **Menu harian** | Toggle ketersediaan cepat, stok hari ini, salin teks menu untuk dibagikan |
