@@ -1,5 +1,17 @@
 # Catatan Perubahan
 
+## v1.1.3
+
+Polesan panel admin dan runbook deploy lengkap.
+
+### Fitur baru
+
+- **Runbook deploy.** Panduan langkah demi langkah untuk Supabase, Vercel, dan Turnstile, dalam bahasa Inggris dan Indonesia, di folder `docs/`.
+
+### Peningkatan
+
+- **Polesan panel admin.** Kartu dashboard lebih jelas, aksi cepat, sidebar sticky, pintasan "Lihat toko", dan tabel lebih lebar di layar kecil.
+
 ## v1.1.2
 
 Ekspor pesanan CSV dan unggahan foto yang lebih aman.

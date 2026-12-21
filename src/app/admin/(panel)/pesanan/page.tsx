@@ -79,7 +79,7 @@ export default async function AdminOrdersPage({
       </form>
 
       <div className="overflow-x-auto rounded-2xl border border-brown/10 bg-white">
-        <table className="w-full text-left text-sm">
+        <table className="w-full min-w-[720px] text-left text-sm">
           <thead className="text-xs uppercase tracking-wide text-brown/50">
             <tr>
               <th className="px-4 py-2">Kode</th>

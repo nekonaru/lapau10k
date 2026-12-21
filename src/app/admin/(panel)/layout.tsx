@@ -2,6 +2,7 @@ import { logout } from "@/app/admin/actions";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { Button } from "@/components/ui/button";
 import { requireAdminContext } from "@/lib/auth";
+import Link from "next/link";
 
 interface ShiftRow {
   id: string;
@@ -47,6 +48,12 @@ export default async function AdminPanelLayout({
                   : "Tanpa shift"}
               </p>
             </div>
+            <Link
+              href="/"
+              className="hidden min-h-10 items-center rounded-full border border-brown/20 px-4 text-xs font-semibold hover:bg-cream-deep sm:inline-flex"
+            >
+              Lihat toko
+            </Link>
             <form action={logout}>
               <Button variant="outline" size="sm" type="submit">
                 Keluar
@@ -58,7 +65,9 @@ export default async function AdminPanelLayout({
 
       <div className="mx-auto flex max-w-7xl gap-6 px-4 py-6">
         <aside className="hidden w-56 shrink-0 lg:block">
-          <AdminNav />
+          <div className="sticky top-6">
+            <AdminNav />
+          </div>
         </aside>
         <div className="min-w-0 flex-1">
           <div className="mb-4 max-w-full overflow-x-auto lg:hidden">

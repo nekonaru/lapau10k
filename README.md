@@ -206,6 +206,8 @@ npm run dev
 
 The site opens at `http://localhost:3000` and the admin panel at `http://localhost:3000/admin`.
 
+A complete deployment runbook (Supabase, Vercel, Turnstile, troubleshooting) is in [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
 ---
 
 ## Usage
@@ -269,6 +271,9 @@ lapau10000/
 ├── supabase/
 │   ├── migrations/                # schema, RLS, functions, seed, cron jobs
 │   └── README.md                  # Supabase setup steps
+├── docs/
+│   ├── DEPLOY.md                  # deployment runbook (English)
+│   └── DEPLOY.id.md               # deployment runbook (Bahasa Indonesia)
 ├── tests/                         # Vitest unit tests
 ├── scripts/smoke.mjs              # starts the app and checks key pages
 ├── README.md                      # main documentation (English)

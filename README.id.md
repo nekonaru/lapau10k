@@ -206,6 +206,8 @@ npm run dev
 
 Website terbuka di `http://localhost:3000` dan panel admin di `http://localhost:3000/admin`.
 
+Runbook deploy lengkap (Supabase, Vercel, Turnstile, pemecahan masalah) ada di [`docs/DEPLOY.id.md`](docs/DEPLOY.id.md).
+
 ---
 
 ## Penggunaan
@@ -269,6 +271,9 @@ lapau10000/
 ├── supabase/
 │   ├── migrations/                # skema, RLS, fungsi, seed, job cron
 │   └── README.md                  # langkah setup Supabase
+├── docs/
+│   ├── DEPLOY.md                  # runbook deploy (Inggris)
+│   └── DEPLOY.id.md               # runbook deploy (Bahasa Indonesia)
 ├── tests/                         # unit test Vitest
 ├── scripts/smoke.mjs              # menjalankan app lalu mengecek halaman utama
 ├── README.md                      # dokumentasi utama (Inggris)

@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.1.3
+
+Admin panel polish and a full deployment runbook.
+
+### New features
+
+- **Deployment runbook.** A step-by-step guide for Supabase, Vercel and Turnstile, in English and Indonesian, under `docs/`.
+
+### Improvements
+
+- **Admin panel polish.** Clearer dashboard cards, quick actions, a sticky sidebar, a "Lihat toko" shortcut, and wider tables on small screens.
+
 ## v1.1.2
 
 CSV order export and hardened photo uploads.

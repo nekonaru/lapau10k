@@ -58,10 +58,17 @@ export default async function AdminDashboardPage() {
     ]);
 
   const stats = [
-    { label: "Menunggu pembayaran", value: menungguBayar, href: "/admin/pesanan?bayar=menunggu", tone: "bg-orange/10 text-orange-deep" },
-    { label: "Dibayar, siap proses", value: siapKirim, href: "/admin/pesanan?bayar=dibayar", tone: "bg-leaf-soft text-leaf" },
-    { label: "Pengajuan baru", value: pengajuanBaru, href: "/admin/pengajuan", tone: "bg-brown/10 text-brown" },
-    { label: "Produk aktif", value: produkAktif, href: "/admin/produk", tone: "bg-cream-deep text-brown" },
+    { label: "Menunggu pembayaran", value: menungguBayar, href: "/admin/pesanan?bayar=menunggu", dot: "bg-orange" },
+    { label: "Dibayar, siap proses", value: siapKirim, href: "/admin/pesanan?bayar=dibayar", dot: "bg-leaf" },
+    { label: "Pengajuan baru", value: pengajuanBaru, href: "/admin/pengajuan", dot: "bg-brown" },
+    { label: "Produk aktif", value: produkAktif, href: "/admin/produk", dot: "bg-brown/40" },
+  ];
+
+  const quickActions = [
+    { href: "/admin/pesanan?bayar=menunggu", label: "Antrean pembayaran" },
+    { href: "/admin/menu-harian", label: "Atur menu hari ini" },
+    { href: "/admin/pengajuan", label: "Review pengajuan" },
+    { href: "/admin/pesanan/export", label: "Ekspor pesanan CSV" },
   ];
 
   return (
@@ -78,12 +85,28 @@ export default async function AdminDashboardPage() {
           <Link
             key={stat.label}
             href={stat.href}
-            className="rounded-2xl border border-brown/10 bg-white p-4 transition hover:shadow-md"
+            className="group rounded-2xl border border-brown/10 bg-white p-4 transition hover:border-brown/20 hover:shadow-md"
           >
-            <p className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-bold ${stat.tone}`}>
-              {stat.label}
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-brown/60">{stat.label}</p>
+              <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${stat.dot}`} />
+            </div>
             <p className="mt-3 font-display text-3xl font-bold">{stat.value}</p>
+            <p className="mt-1 text-[11px] font-semibold text-brown/40 transition group-hover:text-orange-deep">
+              Buka
+            </p>
+          </Link>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {quickActions.map((action) => (
+          <Link
+            key={action.href}
+            href={action.href}
+            className="inline-flex min-h-10 items-center rounded-full border border-brown/15 bg-white px-4 text-xs font-semibold transition hover:border-orange-deep hover:text-orange-deep"
+          >
+            {action.label}
           </Link>
         ))}
       </div>
