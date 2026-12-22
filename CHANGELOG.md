@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.2.0
+
+A warmer, more distinctive interface with a new typeface pair and scroll-driven motion.
+
+### New features
+
+- **Brand typography.** Fraunces for display headings and Plus Jakarta Sans for body text.
+
+### Improvements
+
+- **Scroll-driven reveals.** Sections fade in as they enter the viewport with no JavaScript, and stay static with reduced motion or unsupported browsers.
+- **Micro-interactions.** Cart badge pop, pressed states on the mobile tab bar, and smoother page transitions.
+- **Standard CSS pipeline.** Tailwind runs through PostCSS instead of the Turbopack loader.
+
 ## v1.1.5
 
 A standard auth confirmation route for email links.

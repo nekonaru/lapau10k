@@ -1,5 +1,19 @@
 # Catatan Perubahan
 
+## v1.2.0
+
+Tampilan yang lebih hangat dan khas dengan pasangan huruf baru dan motion berbasis scroll.
+
+### Fitur baru
+
+- **Tipografi merek.** Fraunces untuk judul dan Plus Jakarta Sans untuk teks isi.
+
+### Peningkatan
+
+- **Reveal berbasis scroll.** Bagian halaman muncul saat masuk viewport tanpa JavaScript, dan tetap statis saat reduced motion atau browser tidak mendukung.
+- **Mikro-interaksi.** Badge keranjang memantul, tab bar bawah memberi feedback tekan, transisi halaman lebih halus.
+- **Pipeline CSS standar.** Tailwind lewat PostCSS, bukan loader Turbopack.
+
 ## v1.1.5
 
 Route konfirmasi auth standar untuk link email.

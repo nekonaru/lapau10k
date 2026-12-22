@@ -144,7 +144,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10">
+      <section className="reveal mx-auto max-w-6xl px-4 py-10">
         <SectionHeading
           eyebrow="Hari ini"
           title="Menu pilihan"
@@ -177,7 +177,7 @@ export default async function HomePage() {
       </section>
 
       {storeRating.jumlah > 0 ? (
-        <section className="mx-auto max-w-6xl px-4 py-10">
+        <section className="reveal mx-auto max-w-6xl px-4 py-10">
           <div className="rounded-[2rem] border border-brown/10 bg-white p-6 sm:p-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
@@ -222,7 +222,7 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      <section className="mx-auto max-w-6xl px-4 py-10">
+      <section className="reveal mx-auto max-w-6xl px-4 py-10">
         <SectionHeading
           eyebrow="Cara pesan"
           title="Tiga langkah, tanpa ketik manual di WhatsApp"
@@ -244,7 +244,7 @@ export default async function HomePage() {
         </ol>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10">
+      <section className="reveal mx-auto max-w-6xl px-4 py-10">
         <div className="relative overflow-hidden rounded-[2rem] bg-brown px-6 py-10 text-cream sm:px-10">
           <span
             aria-hidden
