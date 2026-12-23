@@ -97,8 +97,7 @@ export async function getStoreRating(): Promise<RatingSummary> {
   return { rata_rata: Number(data.rata_rata), jumlah: Number(data.jumlah) };
 }
 
-export async function submitReview(input: {
-  kode: string;
+export async function submitReview(input: {  kode: string;
   token: string;
   productId: string | null;
   rating: number;
@@ -125,6 +124,43 @@ export async function submitReview(input: {
   });
   if (error) {
     console.error("submit_review failed", { code: error.code });
+    return {
+      ok: false,
+      error:
+        error.code === "P0001"
+          ? error.message
+          : "Ulasan gagal dikirim. Coba lagi.",
+    };
+  }
+  return { ok: true };
+}
+
+export async function submitOpenReview(input: {
+  nama: string;
+  rating: number;
+  komentar: string;
+  productId: string | null;
+}): Promise<{ ok: boolean; error?: string }> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) {
+    saveDemoReview({
+      id: crypto.randomUUID(),
+      product_id: input.productId,
+      rating: input.rating,
+      komentar: input.komentar || null,
+      nama_tampil: input.nama,
+      created_at: new Date().toISOString(),
+    });
+    return { ok: true };
+  }
+  const { error } = await supabase.rpc("submit_open_review", {
+    p_nama: input.nama,
+    p_rating: input.rating,
+    p_komentar: input.komentar,
+    p_product_id: input.productId,
+  });
+  if (error) {
+    console.error("submit_open_review failed", { code: error.code });
     return {
       ok: false,
       error:

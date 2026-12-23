@@ -1,3 +1,4 @@
+import { OpenReviewForm } from "@/components/open-review-form";
 import { ReviewList } from "@/components/review-list";
 import { StarRating } from "@/components/star-rating";
 import { getStoreRating, getStoreReviews } from "@/lib/data/reviews";
@@ -71,10 +72,10 @@ export default async function TentangPage() {
         </section>
       </div>
 
-      {storeRating.jumlah > 0 ? (
-        <section className="mt-8 rounded-3xl border border-brown/10 bg-white p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-lg font-semibold">Ulasan pembeli</h2>
+      <section className="mt-8 rounded-3xl border border-brown/10 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-display text-lg font-semibold">Ulasan pembeli</h2>
+          {storeRating.jumlah > 0 ? (
             <div className="flex items-center gap-2">
               <span className="font-display text-2xl font-bold">
                 {formatRating(storeRating.rata_rata)}
@@ -86,12 +87,25 @@ export default async function TentangPage() {
                 </p>
               </div>
             </div>
+          ) : (
+            <p className="text-xs text-brown/50">Belum ada ulasan.</p>
+          )}
+        </div>
+        <div className="mt-3">
+          <ReviewList reviews={storeReviews} />
+        </div>
+        <div className="mt-5 border-t border-brown/10 pt-5">
+          <h3 className="font-display text-base font-semibold">
+            Tulis ulasan untuk Lapau 10.000
+          </h3>
+          <p className="mt-1 text-xs text-brown/60">
+            Boleh tanpa memesan. Ulasan tampil setelah disetujui admin.
+          </p>
+          <div className="mt-3 max-w-md">
+            <OpenReviewForm productId={null} targetLabel="Lapau 10.000" />
           </div>
-          <div className="mt-3">
-            <ReviewList reviews={storeReviews} />
-          </div>
-        </section>
-      ) : null}
+        </div>
+      </section>
 
       <section className="mt-8 rounded-3xl bg-brown p-6 text-cream">
         <h2 className="font-display text-xl font-bold">Kontak</h2>

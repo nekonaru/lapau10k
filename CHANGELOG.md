@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.3.0
+
+Open reviews: anyone can review a product or the UMKM from the website, with admin approval.
+
+### New features
+
+- **Open reviews.** Product pages and the about page have a public review form that works without an order. These reviews wait for admin approval.
+- **Review source.** The admin review list shows whether a review came from an order or was written without one.
+
+### Improvements
+
+- **Spam limits.** Hourly caps per name and per site, plus Turnstile when it is configured.
+
 ## v1.2.0
 
 A warmer, more distinctive interface with a new typeface pair and scroll-driven motion.

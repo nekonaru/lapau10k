@@ -21,6 +21,7 @@ interface AdminReviewRow {
   komentar: string | null;
   nama_tampil: string;
   status: string;
+  sumber: string;
   products: { nama: string } | null;
   orders: { kode: string } | null;
 }
@@ -36,7 +37,7 @@ export default async function AdminReviewsPage({
   let query = supabase
     .from("reviews")
     .select(
-      "id, created_at, rating, komentar, nama_tampil, status, products(nama), orders(kode)",
+      "id, created_at, rating, komentar, nama_tampil, status, sumber, products(nama), orders(kode)",
     )
     .order("created_at", { ascending: false })
     .limit(200);
@@ -100,9 +101,14 @@ export default async function AdminReviewsPage({
                 </td>
                 <td className="px-4 py-2">{review.nama_tampil || "-"}</td>
                 <td className="px-4 py-2">
-                  <Badge tone={review.status === "tampil" ? "leaf" : "neutral"}>
-                    {review.status}
-                  </Badge>
+                  <div className="flex flex-col gap-1">
+                    <Badge tone={review.status === "tampil" ? "leaf" : "neutral"}>
+                      {review.status}
+                    </Badge>
+                    <span className="text-[10px] uppercase tracking-wide text-brown/40">
+                      {review.sumber === "langsung" ? "tanpa pesanan" : "dari pesanan"}
+                    </span>
+                  </div>
                 </td>
                 <td className="px-4 py-2">
                   <div className="flex flex-wrap items-center gap-2">

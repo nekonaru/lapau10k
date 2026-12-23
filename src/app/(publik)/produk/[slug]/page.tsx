@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/add-to-cart";
+import { OpenReviewForm } from "@/components/open-review-form";
 import { ProductCard } from "@/components/product-card";
 import { ReviewList } from "@/components/review-list";
 import { StarRating } from "@/components/star-rating";
@@ -167,6 +168,16 @@ export default async function ProductPage({
         </div>
         <div className="mt-3">
           <ReviewList reviews={reviews} />
+        </div>
+        <div className="mt-6 border-t border-brown/10 pt-5">
+          <h3 className="font-display text-lg font-semibold">Tulis ulasan</h3>
+          <p className="mt-1 text-xs text-brown/60">
+            Boleh tanpa membeli lewat website. Ulasan tampil setelah disetujui
+            admin.
+          </p>
+          <div className="mt-3 max-w-md">
+            <OpenReviewForm productId={product.id} targetLabel={product.nama} />
+          </div>
         </div>
       </section>
 

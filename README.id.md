@@ -85,6 +85,7 @@
 | Fitur | Deskripsi |
 |-------|-----------|
 | **Ulasan pembeli terverifikasi** | Pesanan yang sudah dibayar bisa mengulas tiap produk sekali dan toko sekali, memakai kode pesanan dan token |
+| **Ulasan terbuka** | Pengunjung bisa mengulas produk atau toko tanpa memesan; menunggu persetujuan admin |
 | **Rating produk** | Rata-rata bintang di kartu produk, halaman detail, dan halaman ulasan khusus |
 | **Rating toko** | Tampil di beranda dan halaman tentang hanya bila ada ulasan nyata |
 | **Moderasi admin** | Sembunyikan, tampilkan, atau hapus ulasan, plus rating per produk |

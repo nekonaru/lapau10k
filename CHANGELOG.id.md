@@ -1,5 +1,18 @@
 # Catatan Perubahan
 
+## v1.3.0
+
+Ulasan terbuka: siapa pun bisa mengulas produk atau UMKM dari website, dengan persetujuan admin.
+
+### Fitur baru
+
+- **Ulasan terbuka.** Halaman produk dan halaman tentang punya form ulasan publik yang bisa dipakai tanpa pesanan. Ulasan ini menunggu persetujuan admin.
+- **Sumber ulasan.** Daftar ulasan admin menampilkan apakah ulasan berasal dari pesanan atau ditulis tanpa pesanan.
+
+### Peningkatan
+
+- **Batas spam.** Kuota per jam per nama dan per situs, plus Turnstile bila dikonfigurasi.
+
 ## v1.2.0
 
 Tampilan yang lebih hangat dan khas dengan pasangan huruf baru dan motion berbasis scroll.
