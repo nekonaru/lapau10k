@@ -45,14 +45,14 @@ export default async function AdminOrdersPage({
 
       <form method="get" className="flex flex-wrap gap-2 rounded-2xl border border-brown/10 bg-white p-3">
         <Input name="q" defaultValue={q ?? ""} placeholder="Cari kode, nama, HP" className="max-w-56" />
-        <Select name="bayar" defaultValue={bayar ?? ""} className="max-w-44">
+        <Select name="bayar" defaultValue={bayar ?? ""} className="max-w-52">
           <option value="">Semua pembayaran</option>
           <option value="menunggu">Menunggu</option>
           <option value="dibayar">Dibayar</option>
           <option value="kedaluwarsa">Kedaluwarsa</option>
           <option value="batal">Batal</option>
         </Select>
-        <Select name="proses" defaultValue={proses ?? ""} className="max-w-44">
+        <Select name="proses" defaultValue={proses ?? ""} className="max-w-52">
           <option value="">Semua status</option>
           <option value="baru">Baru</option>
           <option value="diproses">Diproses</option>

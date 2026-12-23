@@ -56,7 +56,7 @@ export default async function AdminReviewsPage({
       </div>
 
       <form method="get" className="flex flex-wrap gap-2 rounded-2xl border border-brown/10 bg-white p-3">
-        <Select name="status" defaultValue={status ?? ""} className="max-w-44">
+        <Select name="status" defaultValue={status ?? ""} className="max-w-52">
           <option value="">Semua status</option>
           <option value="tampil">Tampil</option>
           <option value="disembunyikan">Disembunyikan</option>

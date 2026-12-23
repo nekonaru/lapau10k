@@ -38,13 +38,13 @@ export default async function AdminSubmissionsPage({
       </div>
 
       <form method="get" className="flex flex-wrap gap-2 rounded-2xl border border-brown/10 bg-white p-3">
-        <Select name="status" defaultValue={status ?? ""} className="max-w-44">
+        <Select name="status" defaultValue={status ?? ""} className="max-w-52">
           <option value="">Semua status</option>
           <option value="menunggu">Menunggu</option>
           <option value="diterima">Diterima</option>
           <option value="ditolak">Ditolak</option>
         </Select>
-        <Select name="hasil" defaultValue={hasil ?? ""} className="max-w-44">
+        <Select name="hasil" defaultValue={hasil ?? ""} className="max-w-52">
           <option value="">Semua hasil</option>
           <option value="lolos">Lolos</option>
           <option value="abu-abu">Abu-abu</option>
