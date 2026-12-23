@@ -78,7 +78,7 @@ export default async function ProductPage({
           )}
         </div>
 
-        <div className="animate-rise delay-1">
+        <div className="animate-rise delay-1 lg:sticky lg:top-24 lg:h-fit">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="brown">{product.categories?.nama ?? "Menu"}</Badge>
             <Badge tone={available ? "leaf" : "neutral"}>

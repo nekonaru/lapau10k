@@ -12,6 +12,7 @@ Reviews now appear on the home page, and open reviews publish directly by defaul
 ### Improvements
 
 - **Clearer feedback.** The review form tells whether the review is live or waiting for approval.
+- **Interface polish.** A clearer order timeline, a sticky product buy box on desktop, and a free shipping hint in the checkout summary.
 
 ## v1.3.0
 

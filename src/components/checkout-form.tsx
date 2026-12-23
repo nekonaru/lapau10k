@@ -231,6 +231,15 @@ export function CheckoutForm({
             <dt>Kode unik transfer</dt>
             <dd>3 digit, ditambahkan saat pesanan dibuat</dd>
           </div>
+          {metode === "antar" && porsi < gratisOngkirMin ? (
+            <p className="rounded-lg bg-leaf-soft/60 px-2 py-1 text-xs text-leaf-deep">
+              Tambah {gratisOngkirMin - porsi} porsi lagi untuk gratis ongkir.
+            </p>
+          ) : metode === "antar" && porsi >= gratisOngkirMin ? (
+            <p className="rounded-lg bg-leaf-soft/60 px-2 py-1 text-xs text-leaf-deep">
+              Gratis ongkir aktif.
+            </p>
+          ) : null}
           <div className="flex justify-between border-t border-brown/10 pt-3 text-base">
             <dt className="font-semibold">Perkiraan total</dt>
             <dd className="font-display text-lg font-bold text-orange-deep">

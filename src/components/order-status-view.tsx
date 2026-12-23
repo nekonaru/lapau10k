@@ -74,19 +74,44 @@ export function OrderStatusView({
               Pesanan ini dibatalkan. Hubungi admin kalau kamu sudah transfer.
             </p>
           ) : (
-            <ol className="mt-5 grid gap-2 sm:grid-cols-4">
+            <ol className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
               {steps.map((step, index) => {
-                const done = currentIndex >= index;
+                const done = currentIndex > index;
+                const current = currentIndex === index;
                 return (
-                  <li
-                    key={step.key}
-                    className={`rounded-2xl border px-3 py-2 text-xs font-semibold ${
-                      done
-                        ? "border-leaf/30 bg-leaf-soft text-leaf"
-                        : "border-brown/10 text-brown/40"
-                    }`}
-                  >
-                    {index + 1}. {step.label}
+                  <li key={step.key} aria-current={current ? "step" : undefined}>
+                    <div className="flex items-center">
+                      <span
+                        className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 text-xs font-bold ${
+                          done
+                            ? "border-leaf-deep bg-leaf-deep text-white"
+                            : current
+                              ? "border-orange-deep bg-orange/10 text-orange-deep"
+                              : "border-brown/15 bg-white text-brown/40"
+                        }`}
+                      >
+                        {done ? "✓" : index + 1}
+                      </span>
+                      {index < steps.length - 1 ? (
+                        <span
+                          aria-hidden
+                          className={`h-0.5 flex-1 ${
+                            done ? "bg-leaf-deep" : "bg-brown/10"
+                          }`}
+                        />
+                      ) : null}
+                    </div>
+                    <p
+                      className={`mt-2 text-xs font-semibold ${
+                        done
+                          ? "text-leaf-deep"
+                          : current
+                            ? "text-orange-deep"
+                            : "text-brown/40"
+                      }`}
+                    >
+                      {step.label}
+                    </p>
                   </li>
                 );
               })}

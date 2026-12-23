@@ -12,6 +12,7 @@ Ulasan kini tampil di beranda, dan ulasan terbuka langsung tampil secara default
 ### Peningkatan
 
 - **Umpan balik lebih jelas.** Form ulasan memberi tahu apakah ulasan sudah tampil atau menunggu persetujuan.
+- **Polesan antarmuka.** Timeline pesanan lebih jelas, kotak beli produk menempel di desktop, dan petunjuk gratis ongkir di ringkasan checkout.
 
 ## v1.3.0
 
