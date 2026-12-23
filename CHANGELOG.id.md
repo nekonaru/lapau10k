@@ -1,5 +1,18 @@
 # Catatan Perubahan
 
+## v1.4.0
+
+Ulasan kini tampil di beranda, dan ulasan terbuka langsung tampil secara default.
+
+### Fitur baru
+
+- **Ulasan di beranda.** Ulasan terbaru produk dan toko tampil di halaman utama beserta targetnya.
+- **Saklar moderasi ulasan.** Ulasan terbuka langsung tampil secara default; pemilik bisa mewajibkan persetujuan dari Pengaturan.
+
+### Peningkatan
+
+- **Umpan balik lebih jelas.** Form ulasan memberi tahu apakah ulasan sudah tampil atau menunggu persetujuan.
+
 ## v1.3.0
 
 Ulasan terbuka: siapa pun bisa mengulas produk atau UMKM dari website, dengan persetujuan admin.

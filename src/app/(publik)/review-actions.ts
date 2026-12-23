@@ -7,6 +7,7 @@ import { verifyTurnstile } from "@/lib/turnstile";
 export interface OpenReviewState {
   error?: string;
   ok?: boolean;
+  status?: "tampil" | "menunggu";
 }
 
 export async function kirimUlasanTerbuka(
@@ -39,5 +40,5 @@ export async function kirimUlasanTerbuka(
   if (!result.ok) return { error: result.error ?? "Ulasan gagal dikirim." };
 
   revalidatePath("/admin/ulasan");
-  return { ok: true };
+  return { ok: true, status: result.status };
 }

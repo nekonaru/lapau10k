@@ -30,7 +30,9 @@ export function OpenReviewForm({
         role="status"
         className="rounded-xl border border-leaf/30 bg-leaf-soft px-3 py-2 text-sm text-leaf-deep"
       >
-        Terima kasih. Ulasanmu akan tampil setelah disetujui admin.
+        {state.status === "menunggu"
+          ? "Terima kasih. Ulasanmu akan tampil setelah disetujui admin."
+          : "Terima kasih. Ulasanmu sudah tampil."}
       </p>
     );
   }

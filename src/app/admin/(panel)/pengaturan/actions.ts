@@ -17,6 +17,7 @@ const SETTING_KEYS = [
   "gratis_ongkir_min",
   "batas_bayar_menit",
   "gelombang_antar",
+  "moderasi_ulasan",
   "bank_nama",
   "bank_no_rekening",
   "rekening_atas_nama",

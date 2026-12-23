@@ -1,4 +1,4 @@
-import { demoReviews } from "@/lib/demo/data";
+import { demoProducts, demoReviews } from "@/lib/demo/data";
 import { listDemoReviews, saveDemoReview } from "@/lib/demo/store";
 import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -140,7 +140,7 @@ export async function submitOpenReview(input: {
   rating: number;
   komentar: string;
   productId: string | null;
-}): Promise<{ ok: boolean; error?: string }> {
+}): Promise<{ ok: boolean; status?: "tampil" | "menunggu"; error?: string }> {
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
     saveDemoReview({
@@ -151,9 +151,9 @@ export async function submitOpenReview(input: {
       nama_tampil: input.nama,
       created_at: new Date().toISOString(),
     });
-    return { ok: true };
+    return { ok: true, status: "tampil" };
   }
-  const { error } = await supabase.rpc("submit_open_review", {
+  const { data, error } = await supabase.rpc("submit_open_review", {
     p_nama: input.nama,
     p_rating: input.rating,
     p_komentar: input.komentar,
@@ -169,5 +169,54 @@ export async function submitOpenReview(input: {
           : "Ulasan gagal dikirim. Coba lagi.",
     };
   }
-  return { ok: true };
+  const status = (data as { status?: "tampil" | "menunggu" } | null)?.status;
+  return { ok: true, status: status ?? "tampil" };
+}
+
+export interface ReviewWithTarget extends Review {
+  target_nama: string | null;
+}
+
+export async function getRecentReviews(limit = 3): Promise<ReviewWithTarget[]> {
+  const supabase = createSupabasePublicClient();
+  if (!supabase) {
+    return allDemoReviews()
+      .slice(0, limit)
+      .map((review) => ({
+        ...review,
+        target_nama: review.product_id
+          ? (demoProducts.find((product) => product.id === review.product_id)
+              ?.nama ?? null)
+          : null,
+      }));
+  }
+  const { data } = await supabase
+    .from("public_reviews")
+    .select(reviewColumns)
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  const reviews = (data as Review[] | null) ?? [];
+  const productIds = [
+    ...new Set(
+      reviews
+        .map((review) => review.product_id)
+        .filter((id): id is string => Boolean(id)),
+    ),
+  ];
+  const names = new Map<string, string>();
+  if (productIds.length > 0) {
+    const { data: products } = await supabase
+      .from("public_catalog")
+      .select("id, nama")
+      .in("id", productIds);
+    for (const product of products ?? []) {
+      names.set(product.id as string, product.nama as string);
+    }
+  }
+  return reviews.map((review) => ({
+    ...review,
+    target_nama: review.product_id
+      ? (names.get(review.product_id) ?? null)
+      : null,
+  }));
 }

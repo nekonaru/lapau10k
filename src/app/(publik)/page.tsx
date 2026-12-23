@@ -5,7 +5,7 @@ import { StarRating } from "@/components/star-rating";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getCategories, getProducts } from "@/lib/data/catalog";
-import { getStoreRating, getStoreReviews } from "@/lib/data/reviews";
+import { getStoreRating, getRecentReviews } from "@/lib/data/reviews";
 import { getZones } from "@/lib/data/settings";
 import { formatRating } from "@/lib/format";
 import { isProductAvailable } from "@/lib/types";
@@ -28,13 +28,13 @@ const steps = [
 ];
 
 export default async function HomePage() {
-  const [products, categories, zones, storeRating, storeReviews] =
+  const [products, categories, zones, storeRating, recentReviews] =
     await Promise.all([
       getProducts(),
       getCategories(),
       getZones(),
       getStoreRating(),
-      getStoreReviews(3),
+      getRecentReviews(3),
     ]);
   const featured = products.filter(isProductAvailable).slice(0, 4);
   const countByCategory = new Map<string, number>();
@@ -176,7 +176,7 @@ export default async function HomePage() {
         )}
       </section>
 
-      {storeRating.jumlah > 0 ? (
+      {recentReviews.length > 0 ? (
         <section className="reveal mx-auto max-w-6xl px-4 py-10">
           <div className="rounded-[2rem] border border-brown/10 bg-white p-6 sm:p-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -185,23 +185,25 @@ export default async function HomePage() {
                   Kata pembeli
                 </p>
                 <h2 className="mt-1 font-display text-2xl font-bold sm:text-3xl">
-                  Rating Lapau 10.000
+                  Ulasan dari pelanggan
                 </h2>
               </div>
-              <div className="flex items-center gap-3">
-                <span className="font-display text-4xl font-bold">
-                  {formatRating(storeRating.rata_rata)}
-                </span>
-                <div>
-                  <StarRating value={storeRating.rata_rata} />
-                  <p className="text-xs text-brown/50">
-                    {storeRating.jumlah} ulasan pembeli
-                  </p>
+              {storeRating.jumlah > 0 ? (
+                <div className="flex items-center gap-3">
+                  <span className="font-display text-4xl font-bold">
+                    {formatRating(storeRating.rata_rata)}
+                  </span>
+                  <div>
+                    <StarRating value={storeRating.rata_rata} />
+                    <p className="text-xs text-brown/50">
+                      {storeRating.jumlah} ulasan toko
+                    </p>
+                  </div>
                 </div>
-              </div>
+              ) : null}
             </div>
             <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {storeReviews.map((review) => (
+              {recentReviews.map((review) => (
                 <blockquote
                   key={review.id}
                   className="rounded-2xl bg-cream p-4 text-sm"
@@ -214,6 +216,9 @@ export default async function HomePage() {
                   ) : null}
                   <footer className="mt-2 text-xs font-semibold text-brown/50">
                     {review.nama_tampil || "Pembeli"}
+                    {review.target_nama ? (
+                      <span className="font-normal"> untuk {review.target_nama}</span>
+                    ) : null}
                   </footer>
                 </blockquote>
               ))}

@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.4.0
+
+Reviews now appear on the home page, and open reviews publish directly by default.
+
+### New features
+
+- **Homepage reviews.** The latest product and store reviews show on the home page with their target.
+- **Review moderation switch.** Open reviews publish directly by default; the owner can require approval from Pengaturan.
+
+### Improvements
+
+- **Clearer feedback.** The review form tells whether the review is live or waiting for approval.
+
 ## v1.3.0
 
 Open reviews: anyone can review a product or the UMKM from the website, with admin approval.

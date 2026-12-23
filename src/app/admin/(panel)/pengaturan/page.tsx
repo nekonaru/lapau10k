@@ -7,7 +7,7 @@ import {
   unggahQris,
 } from "@/app/admin/(panel)/pengaturan/actions";
 import { Button } from "@/components/ui/button";
-import { Checkbox, Field, Input } from "@/components/ui/field";
+import { Checkbox, Field, Input, Select } from "@/components/ui/field";
 import { requireAdminContext } from "@/lib/auth";
 import { formatRupiah } from "@/lib/format";
 import type { SettingsMap, ShippingZone } from "@/lib/types";
@@ -22,6 +22,7 @@ interface SettingField {
   type?: string;
   hint?: string;
   wide?: boolean;
+  options?: Array<{ value: string; label: string }>;
 }
 
 const groups: Array<{ title: string; fields: SettingField[] }> = [
@@ -61,6 +62,21 @@ const groups: Array<{ title: string; fields: SettingField[] }> = [
       { key: "bank_nama", label: "Nama bank" },
       { key: "bank_no_rekening", label: "Nomor rekening" },
       { key: "rekening_atas_nama", label: "Atas nama" },
+    ],
+  },
+  {
+    title: "Ulasan",
+    fields: [
+      {
+        key: "moderasi_ulasan",
+        label: "Ulasan tanpa pesanan",
+        options: [
+          { value: "0", label: "Langsung tampil" },
+          { value: "1", label: "Tunggu persetujuan admin" },
+        ],
+        hint: "Ulasan dari pesanan selalu langsung tampil.",
+        wide: true,
+      },
     ],
   },
 ];
@@ -114,12 +130,26 @@ export default async function SettingsPage({
               {group.fields.map((field) => (
                 <div key={field.key} className={field.wide ? "sm:col-span-2" : undefined}>
                   <Field label={field.label} htmlFor={field.key} hint={field.hint}>
-                    <Input
-                      id={field.key}
-                      name={field.key}
-                      type={field.type ?? "text"}
-                      defaultValue={settings[field.key] ?? ""}
-                    />
+                    {field.options ? (
+                      <Select
+                        id={field.key}
+                        name={field.key}
+                        defaultValue={settings[field.key] ?? "0"}
+                      >
+                        {field.options.map((option) => (
+                          <option key={option.value} value={option.value}>
+                            {option.label}
+                          </option>
+                        ))}
+                      </Select>
+                    ) : (
+                      <Input
+                        id={field.key}
+                        name={field.key}
+                        type={field.type ?? "text"}
+                        defaultValue={settings[field.key] ?? ""}
+                      />
+                    )}
                   </Field>
                 </div>
               ))}

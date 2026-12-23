@@ -85,7 +85,8 @@
 | Feature | Description |
 |---------|-------------|
 | **Verified buyer reviews** | A paid order can review each product once and the store once, using its order code and token |
-| **Open reviews** | Visitors can review a product or the store without ordering; these wait for admin approval |
+| **Open reviews** | Visitors can review a product or the store without ordering; shown directly, with an optional approval mode |
+| **Homepage reviews** | The latest product and store reviews appear on the home page |
 | **Product ratings** | Average stars on product cards, detail pages and a dedicated reviews page |
 | **Store rating** | Shown on the home page and the about page only when real reviews exist |
 | **Admin moderation** | Hide, show or delete reviews, and see ratings per product |
