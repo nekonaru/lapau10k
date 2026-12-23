@@ -23,6 +23,7 @@
 ## Table of Contents
 
 - [About](#about)
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Requirements](#requirements)
 - [Installation](#installation)
@@ -41,6 +42,15 @@
 ## About
 
 **Lapau 10.000** is a web catalog and ordering system for a food court that sells every portion for Rp10.000. UMKM partners consign food and drinks, the public site shows today's menu with daily stock, and buyers order without typing everything in WhatsApp. Every order is saved in the database first, then forwarded to WhatsApp with a prefilled message, so a buyer who never presses send is still recorded. Admins manage orders, payments, the daily menu, partner submissions and commission payouts from one panel. New products are checked against the catalog with trigram similarity, so one product type can only belong to one partner.
+
+---
+
+## Screenshots
+
+| Beranda | Katalog | Dashboard admin |
+|:---:|:---:|:---:|
+| ![Beranda](docs/screenshots/beranda.png) | ![Katalog](docs/screenshots/katalog.png) | ![Dashboard admin](docs/screenshots/admin-dashboard.png) |
+| Home page | Catalog with instant filters | Admin dashboard |
 
 ---
 
@@ -275,7 +285,8 @@ lapau10000/
 │   └── README.md                  # Supabase setup steps
 ├── docs/
 │   ├── DEPLOY.md                  # deployment runbook (English)
-│   └── DEPLOY.id.md               # deployment runbook (Bahasa Indonesia)
+│   ├── DEPLOY.id.md               # deployment runbook (Bahasa Indonesia)
+│   └── screenshots/               # README screenshots
 ├── tests/                         # Vitest unit tests
 ├── scripts/smoke.mjs              # starts the app and checks key pages
 ├── README.md                      # main documentation (English)

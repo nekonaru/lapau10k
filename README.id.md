@@ -23,6 +23,7 @@
 ## Daftar Isi
 
 - [Tentang](#tentang)
+- [Screenshot](#screenshot)
 - [Fitur](#fitur)
 - [Kebutuhan](#kebutuhan)
 - [Instalasi](#instalasi)
@@ -41,6 +42,15 @@
 ## Tentang
 
 **Lapau 10.000** adalah sistem katalog dan pemesanan web untuk pusat kuliner yang menjual setiap porsi seharga Rp10.000. Mitra UMKM menitipkan makanan dan minuman, halaman publik menampilkan menu hari ini beserta stok harian, dan pembeli bisa memesan tanpa mengetik semuanya di WhatsApp. Setiap pesanan disimpan ke database lebih dulu, lalu diteruskan ke WhatsApp dengan pesan yang sudah terisi, jadi pembeli yang tidak jadi menekan kirim tetap tercatat. Admin mengelola pesanan, pembayaran, menu harian, pengajuan mitra, dan pembayaran komisi dari satu panel. Produk baru dicocokkan dengan katalog memakai kemiripan trigram, sehingga satu jenis produk hanya bisa dimiliki satu mitra.
+
+---
+
+## Screenshot
+
+| Beranda | Katalog | Dashboard admin |
+|:---:|:---:|:---:|
+| ![Beranda](docs/screenshots/beranda.png) | ![Katalog](docs/screenshots/katalog.png) | ![Dashboard admin](docs/screenshots/admin-dashboard.png) |
+| Halaman utama | Katalog dengan filter instan | Dashboard admin |
 
 ---
 
@@ -275,7 +285,8 @@ lapau10000/
 │   └── README.md                  # langkah setup Supabase
 ├── docs/
 │   ├── DEPLOY.md                  # runbook deploy (Inggris)
-│   └── DEPLOY.id.md               # runbook deploy (Bahasa Indonesia)
+│   ├── DEPLOY.id.md               # runbook deploy (Bahasa Indonesia)
+│   └── screenshots/               # screenshot README
 ├── tests/                         # unit test Vitest
 ├── scripts/smoke.mjs              # menjalankan app lalu mengecek halaman utama
 ├── README.md                      # dokumentasi utama (Inggris)
